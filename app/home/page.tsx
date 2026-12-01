@@ -140,7 +140,7 @@ export default function HomePage() {
             ))}
           </div>
           <p className="body measure spread__note">
-            Every story is written fresh. Each one has chapters and an illustration for each scene, and you can
+            Every story is written fresh. Each one has chapters and its own storybook illustration, and you can
             listen or read along.
           </p>
         </section>
@@ -151,7 +151,7 @@ export default function HomePage() {
               <h2 id="how-title" className="h2">How does it work?</h2>
               <p className="body measure">
                 You tell it about your child and pick how the story should sound. Mosaic uses AI to write the
-                story, draw each scene and read it aloud.
+                story, draw a storybook picture for it and read it aloud.
               </p>
             </div>
             <div className="how__shot" data-reveal>

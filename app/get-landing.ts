@@ -72,9 +72,9 @@ export const WHAT_TITLE: Record<Variant, string> = {
 };
 
 export const STORIES_NOTE_BY_VARIANT: Record<Variant, string> = {
-  general: "Every story is written fresh, with chapters and an illustration for each scene.",
-  kdp: "Every story is written fresh, with chapters and an illustration for each scene.",
-  gpt: "In the Mosaic mobile app, every story is written fresh, with chapters and an illustration for each scene.",
+  general: "Every story is written fresh, with chapters and its own storybook illustration.",
+  kdp: "Every story is written fresh, with chapters and its own storybook illustration.",
+  gpt: "In the Mosaic mobile app, every story is written fresh, with chapters and its own storybook illustration.",
 };
 
 export const HERO_IMAGE = {
@@ -86,10 +86,10 @@ export const HERO_IMAGE = {
 };
 
 // Homepage hero ("Give it your child's name, their age and what they're into"), "Each one has chapters and
-// an illustration for each scene", and steps 2-3 ("A female or male voice", "read along together or just listen").
+// its own storybook illustration" (one image per story: the backend generates a single cover), and steps 2-3 ("A female or male voice", "read along together or just listen").
 export const BENEFITS = [
   { title: "Your child is the hero.", body: "Give it their name, age group and a few favourite things. Each story is written around them." },
-  { title: "Every scene is illustrated.", body: "Each story has chapters and a storybook illustration for each scene." },
+  { title: "Every story gets a picture.", body: "Each story has chapters and its own storybook illustration." },
   { title: "It reads aloud.", body: "Choose a female or male voice. Read along together, or turn the lights down and just listen." },
 ];
 
