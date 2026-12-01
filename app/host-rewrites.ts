@@ -1,5 +1,5 @@
 // Host-based routing: the marketing site lives at mosaicai.in, the share/referral
-// landing stays at share.mosaicai.in. Root, books, the GEO pages and the Atom feed are marketing-only rewrites;
+// landing stays at share.mosaicai.in. Root, books, ChatGPT, the GEO pages and the Atom feed are marketing-only rewrites;
 // other routes (/get, /story/*, /privacy-policy, AASA, verification files) are shared.
 export const MARKETING_HOST_PATTERN = "(www\\.)?mosaicai\\.in";
 
@@ -8,6 +8,11 @@ export const hostRewrites = [
     source: "/",
     has: [{ type: "host" as const, value: MARKETING_HOST_PATTERN }],
     destination: "/home",
+  },
+  {
+    source: "/chatgpt",
+    has: [{ type: "host" as const, value: MARKETING_HOST_PATTERN }],
+    destination: "/home/chatgpt",
   },
   {
     source: "/books",

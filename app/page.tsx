@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ReferralHandler from "./components/ReferralHandler";
+import { CHATGPT_HOME_COPY, CHATGPT_HOME_LINK } from "./home/chatgpt-content";
 import { ANDROID_URL, IOS_URL, getUrl, parseReferral } from "./referral";
 
 type SearchParams = Promise<{ ref?: string; [key: string]: string | string[] | undefined }>;
@@ -406,6 +407,12 @@ export default async function HomePage({
             </span>
           </div>
         </div>
+      </section>
+
+      <section className="px-6 py-12 max-w-3xl mx-auto" aria-labelledby="chatgpt-title">
+        <h2 id="chatgpt-title" className="text-2xl font-bold mb-4">Also in ChatGPT</h2>
+        <p className="text-gray-300 mb-4">{CHATGPT_HOME_COPY}</p>
+        <a href="https://mosaicai.in/chatgpt" className="text-[#B793FF] underline underline-offset-4">{CHATGPT_HOME_LINK}</a>
       </section>
 
       {/* Bottom CTA */}

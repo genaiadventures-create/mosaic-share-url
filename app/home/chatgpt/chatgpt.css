@@ -1,0 +1,19 @@
+.chatgpt-hero { display: grid; gap: 40px; align-items: center; }
+.chatgpt-hero > * { min-width: 0; }
+.chatgpt-hero .h1 { max-width: 14ch; }
+.chatgpt-hero__note { margin-top: 24px; max-width: 44ch; }
+.chatgpt-demo { margin: 0; }
+.chatgpt-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); }
+.chatgpt-demo figcaption { margin-top: 12px; }
+.chatgpt-demo__link { margin-top: 8px; }
+.chatgpt-demo__link a { text-decoration: underline; text-underline-offset: 3px; }
+.geo .chatgpt-prompts { list-style: none; padding-left: 0; }
+.chatgpt-prompts li { padding: 16px 0; border-bottom: 1px solid var(--hair); }
+.chatgpt-prompts q { font-size: 19px; }
+.geo .chatgpt-support { margin-top: 24px; }
+.chatgpt-mobile { padding-bottom: 48px; }
+.geo a.chatgpt-mobile__cta { max-width: 100%; padding-block: 12px; text-decoration: none; line-height: 1.5; }
+.chatgpt-mobile .small { margin-top: 16px; }
+@media (min-width: 1024px) {
+  .chatgpt-hero { grid-template-columns: 1fr 1fr; gap: 56px; }
+}

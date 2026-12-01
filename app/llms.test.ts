@@ -38,7 +38,7 @@ describe("llms.txt", () => {
   });
 
   it("links only to canonical marketing pages, never share or child-story URLs", () => {
-    for (const path of ["/", "/books", "/best-personalized-bedtime-story-app", "/best-bedtime-story-apps", "/ai-bedtime-story-generator", "/mahabharata-story-for-kids-book", "/color-and-write-books-ages-5-8"]) {
+    for (const path of ["/", "/chatgpt", "/books", "/best-personalized-bedtime-story-app", "/best-bedtime-story-apps", "/ai-bedtime-story-generator", "/mahabharata-story-for-kids-book", "/color-and-write-books-ages-5-8"]) {
       assert.ok(body.includes(`(https://mosaicai.in${path})`), path);
     }
     assert.ok(!body.includes("share.mosaicai.in"));

@@ -10,6 +10,7 @@ describe("host rewrites", () => {
   it("rewrites root and books on the marketing host only", () => {
     assert.deepEqual(hostRewrites.map(({ source, destination }) => [source, destination]), [
       ["/", "/home"],
+      ["/chatgpt", "/home/chatgpt"],
       ["/books", "/home/books"],
       ["/best-personalized-bedtime-story-app", "/home/best-personalized-bedtime-story-app"],
       ["/best-bedtime-story-apps", "/home/best-bedtime-story-apps"],
@@ -26,7 +27,7 @@ describe("host rewrites", () => {
 
   it("keeps the new pages and feed off the share host: the bare routes 404 or do not exist", () => {
     const app = new URL(".", import.meta.url);
-    for (const slug of ["best-bedtime-story-apps", "ai-bedtime-story-generator"]) {
+    for (const slug of ["best-bedtime-story-apps", "ai-bedtime-story-generator", "chatgpt"]) {
       assert.ok(existsSync(new URL(`home/${slug}/page.tsx`, app)), `${slug} page`);
       assert.match(readFileSync(new URL(`${slug}/page.tsx`, app), "utf8"), /notFound\(\)/, `${slug} bare route`);
     }

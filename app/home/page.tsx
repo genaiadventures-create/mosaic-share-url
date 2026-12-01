@@ -11,6 +11,7 @@ import { marketingMetadata } from "../marketing-seo";
 import { PAGE_META } from "../page-meta";
 import { BOOKS, BOOKS_LINE, FAQ, H1, PRICE_LINE, amazonUrl, jsonLd } from "./content";
 import { kalam, satoshi } from "./fonts";
+import { CHATGPT_HOME_COPY, CHATGPT_HOME_LINK, CHATGPT_PATH } from "./chatgpt-content";
 import "./home.css";
 
 export const metadata: Metadata = {
@@ -305,6 +306,14 @@ export default function HomePage() {
           <Link href="/ai-bedtime-story-generator">Is an AI story generator safe?</Link>
           <Link href="/best-personalized-bedtime-story-app">Personalized story apps</Link>
         </nav>
+
+        <section className="section wrap" aria-labelledby="chatgpt-title">
+          <div className="measure">
+            <h2 id="chatgpt-title" className="h2">Also in ChatGPT</h2>
+            <p className="body">{CHATGPT_HOME_COPY}</p>
+            <Link href={CHATGPT_PATH} className="btn-ghost">{CHATGPT_HOME_LINK}</Link>
+          </div>
+        </section>
 
         <section id="get" className="cta" aria-labelledby="cta-title">
           <Image src="/stories/bear_candles.jpg" alt="" width={1024} height={576} sizes="100vw" className="cta__bg" />

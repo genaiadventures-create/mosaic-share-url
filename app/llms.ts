@@ -34,9 +34,12 @@ import {
   type RoundupApp,
 } from "./home/guides-content.ts";
 
+import { CHATGPT_APP_URL, CHATGPT_FAQ, CHATGPT_FORMAT, CHATGPT_INTRO, CHATGPT_LEAD, CHATGPT_PROMPTS, CHATGPT_SAFETY, CHATGPT_STEPS } from "./home/chatgpt-content.ts";
+
 type Link = { name: string; path: string; note: string };
 
 const PAGES: Link[] = [
+  { name: "Mosaic in ChatGPT", path: "/chatgpt", note: "Bedtime stories inside ChatGPT: samples, starter prompts, personalisation, availability and account help" },
   { name: "Mosaic home", path: "/", note: "What the app does, pricing, books and FAQ" },
   { name: "Mosaic Books", path: "/books", note: "The two color-and-write paperbacks: format, scene lists, ISBNs, prices, FAQ and Amazon links" },
   {
@@ -99,6 +102,13 @@ export function llmsTxt(): string {
     "",
     ...PAGES.map(link),
     "",
+    "## Mosaic in ChatGPT",
+    "",
+    CHATGPT_LEAD,
+    CHATGPT_FORMAT,
+    "Samples need no Mosaic sign-in. Google sign-in gives a free monthly allowance of personalised stories. Available in the US for now; accounts are separate from the mobile app.",
+    `- [Open Mosaic in ChatGPT](${CHATGPT_APP_URL}): Mosaic Bedtime Stories`,
+    "",
     "## Get the app",
     "",
     `- [Mosaic on the App Store (iPhone)](${IOS_URL}): Mosaic: Create Bedtime Stories`,
@@ -125,6 +135,19 @@ export function llmsFullTxt(): string {
   return [
     llmsTxt().trimEnd(),
     "",
+    `## Mosaic in ChatGPT (${SITE_URL}/chatgpt)`,
+    "",
+    CHATGPT_INTRO,
+    "",
+    ...CHATGPT_STEPS.map((step, i) => `${i + 1}. ${step}`),
+    "",
+    "Starter prompts:",
+    "",
+    ...CHATGPT_PROMPTS.map((prompt) => `- ${prompt}`),
+    "",
+    CHATGPT_SAFETY,
+    "",
+    ...qaBlock(CHATGPT_FAQ),
     "## FAQ",
     "",
     ...qaBlock(FAQ),

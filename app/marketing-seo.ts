@@ -40,7 +40,8 @@ export function entityNodes() {
 
 // Calendar dates of the last meaningful page changes (not the build date).
 export const PAGE_DATES = {
-  "/": "2026-11-23",
+  "/": "2026-12-01",
+  "/chatgpt": "2026-12-01",
   "/books": "2026-11-23",
   "/best-personalized-bedtime-story-app": "2026-11-23",
   "/best-bedtime-story-apps": "2026-11-23",
