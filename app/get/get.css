@@ -36,9 +36,11 @@ body:has(.gl) { background: #0f0a1e; }
 .gl-skip:focus { left: 8px; z-index: 10; background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: 12px; }
 
 /* Variant copy: the static page carries both, the bootstrap script / React picks one via data-variant. */
-.gl .v-kdp { display: none; }
-.gl[data-variant="kdp"] .v-kdp { display: inline; }
-.gl[data-variant="kdp"] .v-general { display: none; }
+.gl .v-kdp, .gl .v-gpt { display: none; }
+.gl[data-variant="kdp"] .v-kdp, .gl[data-variant="gpt"] .v-gpt { display: inline; }
+.gl[data-variant="kdp"] .v-general, .gl[data-variant="gpt"] .v-general { display: none; }
+/* The ChatGPT landing shows the "In the Mosaic mobile app" label above the benefits. */
+.gl[data-variant="gpt"] .gl-what { position: static; width: auto; height: auto; margin: 0 0 16px; overflow: visible; clip: auto; white-space: normal; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
 
 /* Header: wordmark only; the page has one job */
 .gl-nav { padding-block: 12px 0; }

@@ -8,10 +8,11 @@ import {
   HOW_TITLE,
   STEPS,
   STORIES,
-  STORIES_NOTE,
+  STORIES_NOTE_BY_VARIANT,
   STORIES_TITLE,
   TRUST_LINES,
   TRUST_TITLE,
+  WHAT_TITLE,
   bootstrapScript,
   storeOrder,
   type Platform,
@@ -23,7 +24,7 @@ import { satoshi } from "./fonts";
 import "./get.css";
 
 export type LandingProps = {
-  // "static": the prerendered page every visitor gets first. It carries both variants' copy and the inline
+  // "static": the prerendered page every visitor gets first. It carries all variants' copy and the inline
   // bootstrap script picks the right one before paint. "live": React rendering the resolved values.
   mode: "static" | "live";
   variant: Variant;
@@ -76,15 +77,23 @@ function Stores({ platform, iosUrl, androidUrl }: { platform: Platform; iosUrl: 
   );
 }
 
-// Heading, lead and note exist once per variant in the static page (CSS shows one) and once in live mode.
-function Copy({ field, mode, variant }: { field: "h1" | "lead" | "note"; mode: "static" | "live"; variant: Variant }) {
-  if (mode === "live") return <>{HERO_COPY[variant][field]}</>;
+const VARIANTS: Variant[] = ["general", "kdp", "gpt"];
+
+// Text that exists once per variant in the static page (CSS shows one) and once in live mode.
+function ByVariant({ texts, mode, variant }: { texts: Record<Variant, string>; mode: "static" | "live"; variant: Variant }) {
+  if (mode === "live") return <>{texts[variant]}</>;
   return (
     <>
-      <span className="v-general">{HERO_COPY.general[field]}</span>
-      <span className="v-kdp">{HERO_COPY.kdp[field]}</span>
+      {VARIANTS.map((v) => (
+        <span key={v} className={`v-${v}`}>{texts[v]}</span>
+      ))}
     </>
   );
+}
+
+function Copy({ field, mode, variant }: { field: "h1" | "lead" | "note"; mode: "static" | "live"; variant: Variant }) {
+  const texts = Object.fromEntries(VARIANTS.map((v) => [v, HERO_COPY[v][field]])) as Record<Variant, string>;
+  return <ByVariant texts={texts} mode={mode} variant={variant} />;
 }
 
 export default function GetLanding({ mode, variant, platform, referralCode, iosUrl, androidUrl, appDeepLink }: LandingProps) {
@@ -141,7 +150,9 @@ export default function GetLanding({ mode, variant, platform, referralCode, iosU
         </section>
 
         <section className="gl-wrap gl-section" aria-labelledby="gl-what">
-          <h2 id="gl-what" className="gl-sr">What you get</h2>
+          <h2 id="gl-what" className="gl-sr gl-what">
+            <ByVariant texts={WHAT_TITLE} mode={mode} variant={variant} />
+          </h2>
           <ul className="gl-benefits">
             {BENEFITS.map((b) => (
               <li key={b.title}>
@@ -169,7 +180,9 @@ export default function GetLanding({ mode, variant, platform, referralCode, iosU
             ))}
           </div>
           <div className="gl-wrap">
-            <p className="gl-small">{STORIES_NOTE}</p>
+            <p className="gl-small">
+              <ByVariant texts={STORIES_NOTE_BY_VARIANT} mode={mode} variant={variant} />
+            </p>
           </div>
         </section>
 

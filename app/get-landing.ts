@@ -7,7 +7,7 @@ import { CHANNELS } from "./referral.ts";
 
 export type Platform = "ios" | "android" | "desktop";
 export type Store = "ios" | "android";
-export type Variant = "general" | "kdp";
+export type Variant = "general" | "kdp" | "gpt";
 
 // Phones and tablets get their own store first; everything else sees both. iPadOS 13+ reports itself as
 // a Mac, so a Mac user agent with a touch screen is treated as iOS.
@@ -30,9 +30,10 @@ export function primaryStore(platform: Platform): Store | null {
 }
 
 // A campaign such as kdp-diwali resolves to channel "kdp" before it gets here (see channelOf in referral.ts).
+// gpt (visitors sent from Mosaic in ChatGPT) gets its own copy that names the mobile app.
 // Every other channel (ig, fb, yt, tt, dm, rd) and no channel use the general parent pitch.
 export function variantOf(channel: string): Variant {
-  return channel === "kdp" ? "kdp" : "general";
+  return channel === "kdp" ? "kdp" : channel === "gpt" ? "gpt" : "general";
 }
 
 export type HeroCopy = { h1: string; lead: string; note: string };
@@ -53,6 +54,27 @@ export const HERO_COPY: Record<Variant, HeroCopy> = {
     lead: "Mosaic is the app that writes, illustrates and reads aloud a new story with your child as the hero. Your first 5 stories are free.",
     note: "Free to try. The app writes a new story for your child; it doesn't read back the one printed in your book.",
   },
+  // Visitors from Mosaic in ChatGPT. This copy names the mobile app and makes no claim about what the ChatGPT
+  // app does: no story count, no illustrations, no read-aloud.
+  gpt: {
+    h1: "From Mosaic in ChatGPT to the Mosaic mobile app.",
+    lead: "Get the Mosaic mobile app for iPhone and Android to make more bedtime stories starring your child.",
+    note: "The Mosaic mobile app for iPhone and Android.",
+  },
+};
+
+// Section labels that exist once per variant. Only the ChatGPT landing shows a visible label above the benefits,
+// so the illustrations and read-aloud listed there are clearly marked as features of the mobile app.
+export const WHAT_TITLE: Record<Variant, string> = {
+  general: "What you get",
+  kdp: "What you get",
+  gpt: "In the Mosaic mobile app",
+};
+
+export const STORIES_NOTE_BY_VARIANT: Record<Variant, string> = {
+  general: "Every story is written fresh, with chapters and an illustration for each scene.",
+  kdp: "Every story is written fresh, with chapters and an illustration for each scene.",
+  gpt: "In the Mosaic mobile app, every story is written fresh, with chapters and an illustration for each scene.",
 };
 
 export const HERO_IMAGE = {
@@ -72,7 +94,6 @@ export const BENEFITS = [
 ];
 
 export const STORIES_TITLE = "A few pages from Mosaic stories";
-export const STORIES_NOTE = "Every story is written fresh, with chapters and an illustration for each scene.";
 
 // Illustrations, alt text and quoted lines are the ones already shown on the marketing homepage.
 export const STORIES = [
@@ -136,7 +157,7 @@ if(!cd){var m=/^([a-z]{2,3})(?:-[a-z0-9]{1,24}){0,3}$/.exec(ref);if(m&&CH.indexO
 if(cd){if(/^[A-Za-z0-9_-]{1,64}$/.test(cd))code=cd;}else if(!ch&&/^[A-Za-z0-9_-]{1,64}$/.test(ref))code=ref;
 if(!ch){var k=/(?:^|;\\s*)mosaic_ref=([^;]*)/.exec(document.cookie);if(k){try{var v=decodeURIComponent(k[1]);if(CH.indexOf(v)>-1)ch=v;}catch(e){}}}
 function wp(b,o){var s=[];for(var n in o){if(o[n])s.push(n+"="+encodeURIComponent(o[n]));}return s.length?b+(b.indexOf("?")>-1?"&":"?")+s.join("&"):b;}
-r.setAttribute("data-platform",p);r.setAttribute("data-variant",ch==="kdp"?"kdp":"general");
+r.setAttribute("data-platform",p);r.setAttribute("data-variant",ch==="kdp"?"kdp":ch==="gpt"?"gpt":"general");
 var a=r.querySelectorAll("a[data-store]");
 for(var i=0;i<a.length;i++){a[i].setAttribute("href",wp(a[i].getAttribute("data-base"),{ref:ch}));}
 if(p==="android"){var g=r.querySelectorAll("[data-stores]");for(var j=0;j<g.length;j++){var an=g[j].querySelector('a[data-store="android"]'),io=g[j].querySelector('a[data-store="ios"]');if(an&&io)g[j].insertBefore(an,io);}}

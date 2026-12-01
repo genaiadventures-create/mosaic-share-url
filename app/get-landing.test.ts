@@ -4,6 +4,8 @@ import vm from "node:vm";
 import {
   BENEFITS,
   HERO_COPY,
+  STORIES_NOTE_BY_VARIANT,
+  WHAT_TITLE,
   STEPS,
   STORIES,
   TRUST_LINES,
@@ -66,6 +68,13 @@ describe("channel to variant mapping", () => {
       assert.equal(variantFor(ref), "kdp", ref);
     }
   });
+  it("gpt and gpt-<campaign> get the ChatGPT-to-mobile-app copy", () => {
+    for (const ref of ["gpt", "gpt-app", "gpt-story-cta"]) assert.equal(variantFor(ref), "gpt", ref);
+    assert.equal(variantOf("gpt"), "gpt");
+  });
+  it("an explicit code beats gpt too, so the general pitch shows with the friend's code", () => {
+    assert.equal(variantFor("gpt", "FRIEND1"), "general");
+  });
   it("social and other channels, no ref, and personal codes get the general pitch", () => {
     for (const ref of ["ig", "fb", "yt", "tt", "dm", "rd", "ig-bio", null, "", "ABCD2345", "zzz-diwali", "kdp-"]) {
       assert.equal(variantFor(ref), "general", String(ref));
@@ -74,7 +83,7 @@ describe("channel to variant mapping", () => {
   it("an explicit code wins over a channel, as in parseReferral", () => {
     assert.equal(variantFor("kdp", "FRIEND1"), "general");
   });
-  it("only kdp is special; every known channel maps to a variant that has copy", () => {
+  it("only kdp and gpt are special; every known channel maps to a variant that has copy", () => {
     for (const ch of CHANNELS) assert.ok(HERO_COPY[variantOf(ch)], ch);
     assert.equal(variantOf(""), "general");
     assert.equal(variantOf("anything"), "general");
@@ -84,6 +93,8 @@ describe("channel to variant mapping", () => {
 describe("copy", () => {
   const all = [
     ...Object.values(HERO_COPY).flatMap((c) => [c.h1, c.lead, c.note]),
+    ...Object.values(WHAT_TITLE),
+    ...Object.values(STORIES_NOTE_BY_VARIANT),
     ...BENEFITS.flatMap((b) => [b.title, b.body]),
     ...STEPS.flatMap((s) => [s.title, s.body]),
     ...STORIES.flatMap((s) => [s.alt, s.line]),
@@ -94,6 +105,27 @@ describe("copy", () => {
     assert.notEqual(HERO_COPY.kdp.h1, HERO_COPY.general.h1);
     assert.notEqual(HERO_COPY.kdp.lead, HERO_COPY.general.lead);
     assert.notEqual(HERO_COPY.kdp.note, HERO_COPY.general.note);
+  });
+  it("the gpt copy is exactly the agreed ChatGPT-to-mobile-app copy", () => {
+    assert.deepEqual(HERO_COPY.gpt, {
+      h1: "From Mosaic in ChatGPT to the Mosaic mobile app.",
+      lead: "Get the Mosaic mobile app for iPhone and Android to make more bedtime stories starring your child.",
+      note: "The Mosaic mobile app for iPhone and Android.",
+    });
+    assert.equal(WHAT_TITLE.gpt, "In the Mosaic mobile app");
+    assert.match(STORIES_NOTE_BY_VARIANT.gpt, /^In the Mosaic mobile app, /);
+  });
+  it("gpt-specific copy names the mobile app and makes no free count, price or ChatGPT-app feature claim", () => {
+    const gptOnly = [...Object.values(HERO_COPY.gpt), WHAT_TITLE.gpt];
+    for (const text of gptOnly) {
+      assert.doesNotMatch(text, /\b\d+\b|\bfree\b|\$|\bfive\b|illustrat|read ?along|read aloud|reads aloud|narrat|voice/i, text);
+    }
+    assert.match(HERO_COPY.gpt.h1, /Mosaic in ChatGPT/);
+    assert.match(HERO_COPY.gpt.h1, /Mosaic mobile app/);
+    assert.match(HERO_COPY.gpt.lead, /Mosaic mobile app for iPhone and Android/);
+    // the only gpt copy that mentions illustrations is the story note, and it is explicitly scoped to the mobile app
+    assert.match(STORIES_NOTE_BY_VARIANT.gpt, /^In the Mosaic mobile app,/);
+    assert.doesNotMatch(STORIES_NOTE_BY_VARIANT.gpt, /\bfree\b|\b\d+\b/i);
   });
   it("the general headline is the marketing homepage headline", () => {
     assert.equal(HERO_COPY.general.h1, "Bedtime stories where your child is the hero.");
@@ -210,6 +242,19 @@ describe("bootstrapScript (runs before paint) agrees with the React rules", () =
     { name: "?ref=kdp-diwali", ua: ANDROID, search: "?ref=kdp-diwali" },
     { name: "?ref=kdp-greatrace", ua: WINDOWS, search: "?ref=kdp-greatrace" },
     { name: "?ref=kdp-hanuman", ua: IPHONE, search: "?ref=kdp-hanuman" },
+    { name: "?ref=gpt on iPhone", ua: IPHONE, search: "?ref=gpt" },
+    { name: "?ref=gpt on Android", ua: ANDROID, search: "?ref=gpt" },
+    { name: "?ref=gpt on desktop", ua: WINDOWS, search: "?ref=gpt" },
+    { name: "?ref=gpt-app campaign", ua: IPHONE, search: "?ref=gpt-app" },
+    { name: "?ref=gpt-story-cta campaign", ua: ANDROID, search: "?ref=gpt-story-cta" },
+    { name: "uppercase ?ref=GPT is a code, not the channel", ua: IPHONE, search: "?ref=GPT" },
+    { name: "?ref=gpt&code=FRIEND1 (explicit code wins)", ua: IPHONE, search: "?ref=gpt&code=FRIEND1" },
+    { name: "cookie remembers gpt", ua: IPHONE, search: "", cookie: "a=1; mosaic_ref=gpt; b=2" },
+    { name: "cookie gpt on Android", ua: ANDROID, search: "", cookie: "mosaic_ref=gpt" },
+    { name: "friend's code plus remembered gpt channel", ua: IPHONE, search: "?code=FRIEND1", cookie: "mosaic_ref=gpt" },
+    { name: "legacy code plus remembered gpt channel", ua: ANDROID, search: "?ref=ABCD2345", cookie: "mosaic_ref=gpt" },
+    { name: "explicit ig beats gpt cookie", ua: IPHONE, search: "?ref=ig", cookie: "mosaic_ref=gpt" },
+    { name: "explicit gpt beats kdp cookie", ua: IPHONE, search: "?ref=gpt", cookie: "mosaic_ref=kdp" },
     { name: "legacy personal code", ua: IPHONE, search: "?ref=ABCD2345" },
     { name: "?code=FRIEND-1", ua: ANDROID, search: "?code=FRIEND-1" },
     { name: "?code=bad code!", ua: IPHONE, search: "?code=bad%20code!" },
@@ -246,6 +291,28 @@ describe("bootstrapScript (runs before paint) agrees with the React rules", () =
       assert.equal(out.code.textContent, parsed.referralCode);
     });
   }
+
+  it("gpt: sets the gpt variant, carries ref=gpt on store and app links, and never shows the referral box", () => {
+    const out = runBootstrap({ ua: IPHONE, search: "?ref=gpt" });
+    assert.equal(out.root.attrs["data-variant"], "gpt");
+    assert.equal(out.groups[0].ios.attrs.href, `${IOS_URL}?ref=gpt`);
+    assert.equal(out.groups[0].android.attrs.href, `${ANDROID_URL}&ref=gpt`);
+    assert.equal(out.deeplink.attrs.href, "mosaic://?ref=gpt");
+    assert.equal(out.refbox.attrs.hidden, "");
+    assert.equal(out.code.textContent, "");
+  });
+  it("a remembered gpt channel does not hide an explicit friend's code", () => {
+    const out = runBootstrap({ ua: IPHONE, search: "?code=FRIEND1", cookie: "mosaic_ref=gpt" });
+    assert.equal(out.root.attrs["data-variant"], "gpt");
+    assert.equal(out.refbox.attrs.hidden, undefined);
+    assert.equal(out.code.textContent, "FRIEND1");
+    assert.equal(out.deeplink.attrs.href, "mosaic://?code=FRIEND1&ref=gpt");
+  });
+  it("a friend's code without gpt still shows the referral box", () => {
+    const out = runBootstrap({ ua: IPHONE, search: "?code=FRIEND1" });
+    assert.equal(out.refbox.attrs.hidden, undefined);
+    assert.equal(out.code.textContent, "FRIEND1");
+  });
 
   it("does nothing, and does not throw, when the page root is missing", () => {
     const context = vm.createContext({

@@ -42,6 +42,18 @@ describe("referral utilities", () => {
       assert.deepEqual(parseReferral("kdp-greatrace", ""), { channel: "kdp", referralCode: "" });
       assert.deepEqual(parseReferral("ig-reel-lily", undefined), { channel: "ig", referralCode: "" });
     });
+    it("gpt is a channel, and gpt campaigns belong to it; never a personal code", () => {
+      assert.deepEqual(parseReferral("gpt", undefined), { channel: "gpt", referralCode: "" });
+      assert.deepEqual(parseReferral("gpt", ""), { channel: "gpt", referralCode: "" });
+      assert.deepEqual(parseReferral("gpt-app", undefined), { channel: "gpt", referralCode: "" });
+      assert.deepEqual(parseReferral("gpt-story-cta", undefined), { channel: "gpt", referralCode: "" });
+      // an explicit code still wins and the channel is dropped
+      assert.deepEqual(parseReferral("gpt", "FRIEND1"), { channel: "", referralCode: "FRIEND1" });
+      // look-alikes are not the channel
+      assert.deepEqual(parseReferral("GPT", undefined), { channel: "", referralCode: "GPT" });
+      assert.deepEqual(parseReferral("gpt-", undefined), { channel: "", referralCode: "gpt-" });
+      assert.deepEqual(parseReferral("gpt4", undefined), { channel: "", referralCode: "gpt4" });
+    });
     it("keeps codes that only look like campaigns as codes", () => {
       assert.deepEqual(parseReferral("zz-diwali", undefined), { channel: "", referralCode: "zz-diwali" });
       assert.deepEqual(parseReferral("KDP-DIWALI", undefined), { channel: "", referralCode: "KDP-DIWALI" });
@@ -84,6 +96,10 @@ describe("referral utilities", () => {
     it("sanitizes code", () => {
       assert.equal(getUrl("yt", "bad@code"), "/get?ref=yt");
     });
+    it("builds the gpt channel URL", () => {
+      assert.equal(getUrl("gpt", ""), "/get?ref=gpt");
+      assert.equal(getUrl("gpt", "CODE123"), "/get?code=CODE123&ref=gpt");
+    });
   });
 
   describe("appUrl", () => {
@@ -93,12 +109,18 @@ describe("referral utilities", () => {
     it("omits ref when not a known channel", () => {
       assert.equal(appUrl("unknown", "CODE123"), "mosaic://?code=CODE123");
     });
+    it("carries the gpt channel into the app", () => {
+      assert.equal(appUrl("gpt", ""), "mosaic://?ref=gpt");
+    });
   });
 
   describe("readChannelCookie", () => {
     it("parses valid channel cookie", () => {
       const cookie = "mosaic_ref=yt; other=1";
       assert.equal(readChannelCookie(cookie), "yt");
+    });
+    it("parses the gpt cookie", () => {
+      assert.equal(readChannelCookie("a=1; mosaic_ref=gpt; b=2"), "gpt");
     });
     it("returns empty for unknown channel", () => {
       const cookie = "mosaic_ref=unknown; other=1";
@@ -122,7 +144,8 @@ describe("referral utilities", () => {
       assert.ok(CHANNELS.has("dm"));
       assert.ok(CHANNELS.has("fb"));
       assert.ok(CHANNELS.has("rd"));
-      assert.equal(CHANNELS.size, 7);
+      assert.ok(CHANNELS.has("gpt"));
+      assert.equal(CHANNELS.size, 8);
     });
   });
 });

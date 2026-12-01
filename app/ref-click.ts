@@ -13,7 +13,7 @@ export const REF_CLICK_TIMEOUT_MS = 1500;
 export type RefClickDest = "ios" | "android" | "web";
 export type RefClickEvent = { ref: string; dest: RefClickDest };
 
-// A campaign is a known channel (yt, ig, tt, kdp, dm, fb, rd) optionally followed by up to
+// A campaign is a known channel (yt, ig, tt, kdp, dm, fb, rd, gpt) optionally followed by up to
 // three short lowercase slugs, e.g. "kdp-hanuman". Legacy personal referral codes
 // (/get?ref=ABCD2345) never match: they would identify a person and are not campaigns.
 const CAMPAIGN = /^([a-z]{2,3})((?:-[a-z0-9]{1,24}){0,3})$/;
@@ -28,7 +28,7 @@ export function normalizeRef(value: unknown): string {
 }
 
 const BOT_UA =
-  /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-external|whatsapp|telegram|discord|slack|skype|linkedin|pinterest|embedly|quora link|redditbot|preview|prefetch|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl\/|wget\/|python-requests|python-urllib|aiohttp|httpx|go-http-client|java\/|libwww|node-fetch|undici|axios/i;
+  /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-external|whatsapp|telegram|discord|slack|skype|linkedin|pinterest|embedly|quora link|redditbot|chatgpt-user|preview|prefetch|headless|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl\/|wget\/|python-requests|python-urllib|aiohttp|httpx|go-http-client|java\/|libwww|node-fetch|undici|axios/i;
 
 export function isBotUserAgent(userAgent: string | null | undefined): boolean {
   if (!userAgent || userAgent.trim().length < 10) return true; // real browsers send a long UA

@@ -3,7 +3,7 @@ export const IOS_URL = "https://apps.apple.com/us/app/mosaic-ai/id6751470484";
 export const ANDROID_URL = "https://play.google.com/store/apps/details?id=com.gitcuber369rn.Mosaic";
 export const CHANNEL_COOKIE = "mosaic_ref";
 export const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
-export const CHANNELS = new Set(["yt", "ig", "tt", "kdp", "dm", "fb", "rd"]);
+export const CHANNELS = new Set(["yt", "ig", "tt", "kdp", "dm", "fb", "rd", "gpt"]);
 
 export function safeCode(value: unknown): string {
   return typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value) ? value : "";
