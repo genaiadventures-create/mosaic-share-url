@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
           <a href="https://mosaicai.in/best-personalized-bedtime-story-app" className="underline">How Mosaic works</a>
         </nav>
         <h1 className="text-3xl font-bold text-gray-900 mb-6">Privacy Policy for Mosaic AI Story Maker</h1>
-        <p className="text-sm text-gray-600 mb-8">Last updated: November 25, 2026</p>
+        <p className="text-sm text-gray-600 mb-8">Last updated: December 1, 2026</p>
         
         <div className="prose prose-lg max-w-none">
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4 border-b border-gray-200 pb-2">Introduction</h2>
@@ -71,7 +71,7 @@ const PrivacyPolicy = () => {
           <h2 id="chatgpt-app" className="text-2xl font-bold text-gray-900 mt-8 mb-4 border-b border-gray-200 pb-2">Mosaic in ChatGPT (the ChatGPT app)</h2>
 
           <p className="mb-4 text-black leading-relaxed">
-            Mosaic is also available as an app inside ChatGPT, which we run at chatgpt.mosaicai.in. It is for parents and guardians (adults) who want a bedtime story for their child. This section describes what the ChatGPT app handles. It is separate from the mobile App: a ChatGPT sign-in does not create or open a mobile App account, and the ChatGPT app does not see your mobile App stories, purchases, or subscription.
+            Mosaic is also available as an app inside ChatGPT, which we run at chatgpt.mosaicai.in. It is for parents and guardians (adults) who want a bedtime story for their child. This section describes what the ChatGPT app handles. It is separate from the mobile App: a ChatGPT sign-in does not create or open a mobile App account, and the ChatGPT app does not see your mobile App stories or purchases. The one thing it checks is whether the Google account you sign in with belongs to a Mosaic mobile App account that has an active subscription; if it does, the ChatGPT app gives you the larger story allowance that comes with it. That check is a single yes-or-no answer from the mobile App&apos;s servers. We do not receive anything else about your mobile App account, and we keep only the resulting allowance and the time of the last check.
           </p>
 
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Without signing in</h3>
@@ -83,13 +83,14 @@ const PrivacyPolicy = () => {
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">When you sign in with Google</h3>
           <ul className="list-disc pl-6 mb-4 text-black">
             <li className="mb-1">Signing in happens on a Mosaic page, not in the chat, using Google Sign-In. We receive your Google account ID and email address. We never receive your Google password</li>
-            <li className="mb-1">We store that ID and email, your remaining story allowance (and when it refills), and the date the account was created. We use the email only to recognize your account and to answer support or deletion requests</li>
+            <li className="mb-1">We store that ID and email, your remaining story allowance (and when it refills), and the date the account was created. We also store whether Google reported your email address as verified, and the result of the most recent mobile App subscription check (which allowance applies) with the time it was made. We use the email only to recognize your account and to answer support or deletion requests</li>
+            <li className="mb-1"><strong>Subscription check</strong>: when you sign in, and again at most every six hours while you use the ChatGPT app, our server sends your Google account ID (and your email address, if Google reports it as verified) to the mobile App&apos;s servers, run by us on the same infrastructure, over an authenticated connection, and receives only &quot;active&quot; or &quot;not active&quot;. If the check cannot be completed, your previous allowance stays in place</li>
           </ul>
 
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">When you create a story</h3>
           <ul className="list-disc pl-6 mb-4 text-black">
             <li className="mb-1"><strong>What we receive from ChatGPT</strong>: only the details ChatGPT passes to the tool: your child&apos;s first name (or a character name), a theme, and an optional style. We do not ask for or accept a child&apos;s age, birthday, school, address, photo, or any other child information. We do not receive the rest of your conversation</li>
-            <li className="mb-1"><strong>Story providers</strong>: the first name and theme are sent to Groq to write the story, and the finished story text (which contains the name) is sent to ElevenLabs to narrate it. Cover illustrations, if offered, are requested from an image provider using only the theme, never the name. These providers are bound by the policies linked under &quot;Service Providers We Use&quot;</li>
+            <li className="mb-1"><strong>Story providers</strong>: the first name and theme are sent to Groq to write the story, and the narration audio is generated on our own server, so the finished story text is not sent to a narration provider. Cover illustrations, if offered, are requested from an image provider using only the theme, never the name. These providers are bound by the policies linked under &quot;Service Providers We Use&quot;</li>
             <li className="mb-1"><strong>What we store</strong>: the story text and title, its narration audio, and any cover, linked to your account. Only your account can reopen your stories. We do not share them, sell them, use them for advertising, or use them to train our own AI models</li>
             <li className="mb-1">Our server logs record errors and counts. They are not designed to contain story text or names</li>
           </ul>
@@ -296,7 +297,7 @@ const PrivacyPolicy = () => {
 
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4 border-b border-gray-200 pb-2">Effective Date</h2>
           <p className="mb-8 text-black leading-relaxed">
-            This Privacy Policy is effective as of November 25, 2026 and will remain in effect except with respect to any changes in its provisions in the future, which will be in effect immediately after being posted on this page.
+            This Privacy Policy is effective as of December 1, 2026 and will remain in effect except with respect to any changes in its provisions in the future, which will be in effect immediately after being posted on this page.
           </p>
 
           <div className="border-t border-gray-200 pt-6 mt-8">
