@@ -59,7 +59,7 @@ it("keeps ChatGPT copy within the feature and privacy claim boundaries", () => {
   assert.match(CHATGPT_FAQ[0].a, /free monthly allowance/);
   assert.match(CHATGPT_FAQ[1].a, /Only a first name or a character name/);
   assert.match(CHATGPT_FAQ[2].a, /separate from your mobile app account/);
-  assert.match(CHATGPT_FAQ[3].a, /US for now/);
+  assert.match(CHATGPT_FAQ[3].a, /United States, Canada, the United Kingdom, Australia, New Zealand and India/);
 });
 
 it("publishes the exact visible FAQ as FAQPage JSON-LD", () => {

@@ -106,7 +106,7 @@ export function llmsTxt(): string {
     "",
     CHATGPT_LEAD,
     CHATGPT_FORMAT,
-    "Samples need no Mosaic sign-in. Google sign-in gives a free monthly allowance of personalised stories. Available in the US for now; accounts are separate from the mobile app.",
+    "Samples need no Mosaic sign-in. Google sign-in gives a free monthly allowance of personalised stories. Available in the US, Canada, the UK, Australia, New Zealand and India; accounts are separate from the mobile app.",
     `- [Open Mosaic in ChatGPT](${CHATGPT_APP_URL}): Mosaic Bedtime Stories`,
     "",
     "## Get the app",

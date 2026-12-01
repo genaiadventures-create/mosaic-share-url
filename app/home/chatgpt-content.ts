@@ -40,7 +40,7 @@ export const CHATGPT_FAQ = [
   },
   {
     q: "Which countries is it available in?",
-    a: "Mosaic Bedtime Stories in ChatGPT is available in the US for now.",
+    a: "Mosaic Bedtime Stories in ChatGPT is available in the United States, Canada, the United Kingdom, Australia, New Zealand and India.",
   },
   {
     q: "How do I delete my data?",
