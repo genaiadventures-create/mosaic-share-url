@@ -13,7 +13,7 @@ export const REF_CLICK_TIMEOUT_MS = 1500;
 export type RefClickDest = "ios" | "android" | "web";
 export type RefClickEvent = { ref: string; dest: RefClickDest };
 
-// A campaign is a known channel (yt, ig, tt, kdp, dm, fb, rd, gpt) optionally followed by up to
+// A campaign is a known channel (yt, ig, tt, kdp, dm, fb, rd, gpt, web) optionally followed by up to
 // three short lowercase slugs, e.g. "kdp-hanuman". Legacy personal referral codes
 // (/get?ref=ABCD2345) never match: they would identify a person and are not campaigns.
 const CAMPAIGN = /^([a-z]{2,3})((?:-[a-z0-9]{1,24}){0,3})$/;

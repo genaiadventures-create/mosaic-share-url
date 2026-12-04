@@ -10,9 +10,14 @@ export const PAGE_META = {
       "A bedtime story app that writes, illustrates and reads aloud a new story with your child as the hero. First 5 stories free, then $4.99 a month.",
   },
   "/chatgpt": {
-    title: "Mosaic in ChatGPT | Gentle Bedtime Stories",
+    title: "Bedtime Story in ChatGPT for Kids | Mosaic",
     description:
-      "Try Mosaic Bedtime Stories inside ChatGPT. Read a sample or make a gentle story starring your child, with narration audio when available.",
+      "Make a bedtime story in ChatGPT with Mosaic: try a sample or make a gentle story with your child's first name, as text with narration audio when available.",
+  },
+  "/personalized-bedtime-story-with-childs-name": {
+    title: "Personalized Bedtime Story With Your Child's Name | Mosaic",
+    description:
+      "How to make a personalized bedtime story with your child's name in the Mosaic app or in ChatGPT: what to enter, narration, and free stories to try.",
   },
   "/books": {
     title: "Mosaic Books | Color-and-Write Paperbacks for Kids",
@@ -50,6 +55,7 @@ export type MarketingPath = keyof typeof PAGE_META;
 
 // Newest guides first, then the home page and books. This is the order entries appear in the Atom feed.
 export const FEED_ORDER: MarketingPath[] = [
+  "/personalized-bedtime-story-with-childs-name",
   "/chatgpt",
   "/best-bedtime-story-apps",
   "/ai-bedtime-story-generator",

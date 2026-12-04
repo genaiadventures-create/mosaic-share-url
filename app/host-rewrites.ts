@@ -15,6 +15,11 @@ export const hostRewrites = [
     destination: "/home/chatgpt",
   },
   {
+    source: "/personalized-bedtime-story-with-childs-name",
+    has: [{ type: "host" as const, value: MARKETING_HOST_PATTERN }],
+    destination: "/home/personalized-bedtime-story-with-childs-name",
+  },
+  {
     source: "/books",
     has: [{ type: "host" as const, value: MARKETING_HOST_PATTERN }],
     destination: "/home/books",

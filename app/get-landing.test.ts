@@ -76,7 +76,7 @@ describe("channel to variant mapping", () => {
     assert.equal(variantFor("gpt", "FRIEND1"), "general");
   });
   it("social and other channels, no ref, and personal codes get the general pitch", () => {
-    for (const ref of ["ig", "fb", "yt", "tt", "dm", "rd", "ig-bio", null, "", "ABCD2345", "zzz-diwali", "kdp-"]) {
+    for (const ref of ["ig", "fb", "yt", "tt", "dm", "rd", "web", "web-name", "ig-bio", null, "", "ABCD2345", "zzz-diwali", "kdp-"]) {
       assert.equal(variantFor(ref), "general", String(ref));
     }
   });

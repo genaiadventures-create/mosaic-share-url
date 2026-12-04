@@ -54,6 +54,17 @@ describe("referral utilities", () => {
       assert.deepEqual(parseReferral("gpt-", undefined), { channel: "", referralCode: "gpt-" });
       assert.deepEqual(parseReferral("gpt4", undefined), { channel: "", referralCode: "gpt4" });
     });
+    it("web is a channel for mosaicai.in marketing pages, and web campaigns belong to it; never a personal code", () => {
+      assert.deepEqual(parseReferral("web", undefined), { channel: "web", referralCode: "" });
+      assert.deepEqual(parseReferral("web-name", undefined), { channel: "web", referralCode: "" });
+      assert.deepEqual(parseReferral("web-name", ""), { channel: "web", referralCode: "" });
+      // an explicit code still wins and the channel is dropped
+      assert.deepEqual(parseReferral("web-name", "FRIEND1"), { channel: "", referralCode: "FRIEND1" });
+      // look-alikes are not the channel
+      assert.deepEqual(parseReferral("WEB", undefined), { channel: "", referralCode: "WEB" });
+      assert.deepEqual(parseReferral("web-", undefined), { channel: "", referralCode: "web-" });
+      assert.deepEqual(parseReferral("website", undefined), { channel: "", referralCode: "website" });
+    });
     it("keeps codes that only look like campaigns as codes", () => {
       assert.deepEqual(parseReferral("zz-diwali", undefined), { channel: "", referralCode: "zz-diwali" });
       assert.deepEqual(parseReferral("KDP-DIWALI", undefined), { channel: "", referralCode: "KDP-DIWALI" });
@@ -145,7 +156,8 @@ describe("referral utilities", () => {
       assert.ok(CHANNELS.has("fb"));
       assert.ok(CHANNELS.has("rd"));
       assert.ok(CHANNELS.has("gpt"));
-      assert.equal(CHANNELS.size, 8);
+      assert.ok(CHANNELS.has("web"));
+      assert.equal(CHANNELS.size, 9);
     });
   });
 });

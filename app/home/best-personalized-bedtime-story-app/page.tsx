@@ -212,7 +212,8 @@ export default function BestPersonalizedBedtimeStoryAppPage() {
           Get Mosaic free
         </Link>
         <p className="cta__note">
-          Compare more options in the <Link href="/best-bedtime-story-apps">best bedtime story apps roundup</Link>, read
+          See <Link href="/personalized-bedtime-story-with-childs-name">how to make a bedtime story with your child&apos;s name</Link>,
+          compare more options in the <Link href="/best-bedtime-story-apps">best bedtime story apps roundup</Link>, read
           whether <Link href="/ai-bedtime-story-generator">AI story generators are safe</Link>, or explore our{" "}
           <Link href="/books">color-and-write paperbacks</Link>.
         </p>

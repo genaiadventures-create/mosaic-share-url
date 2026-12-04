@@ -61,6 +61,12 @@ export default function GeoPageLayout({
           <Link href="/best-personalized-bedtime-story-app" className="footer__link">
             Personalized story app
           </Link>
+          <Link href="/personalized-bedtime-story-with-childs-name" className="footer__link">
+            Story with your child&apos;s name
+          </Link>
+          <Link href="/chatgpt" className="footer__link">
+            Mosaic in ChatGPT
+          </Link>
           <Link href="/privacy-policy" className="footer__link">
             Privacy
           </Link>

@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { it } from "node:test";
 import {
   CHATGPT_APP_URL,
+  CHATGPT_COMPARE_HEAD,
+  CHATGPT_COMPARE_ROWS,
   CHATGPT_DEMO_URL,
   CHATGPT_FAQ,
   CHATGPT_FORMAT,
@@ -11,19 +13,25 @@ import {
   CHATGPT_LEAD,
   CHATGPT_MOBILE_CTA,
   CHATGPT_MOBILE_URL,
+  CHATGPT_NAME_A,
+  CHATGPT_NAME_PAGE_LINK,
+  CHATGPT_NAME_Q,
   CHATGPT_PATH,
   CHATGPT_PROMPTS,
   CHATGPT_SAFETY,
   CHATGPT_STEPS,
+  CHATGPT_TIPS,
 } from "./home/chatgpt-content.ts";
+import { NAME_PATH } from "./home/name-story-content.ts";
 import { PAGE_DATES, SITE_URL, faqPageNode, innerPageNodes, marketingMetadata } from "./marketing-seo.ts";
 import { llmsFullTxt, llmsTxt } from "./llms.ts";
 import { FEED_ORDER, PAGE_META } from "./page-meta.ts";
 import sitemap from "./sitemap.ts";
 
 const pageSource = readFileSync(new URL("./home/chatgpt/page.tsx", import.meta.url), "utf8");
-const copy = [CHATGPT_H1, CHATGPT_INTRO, CHATGPT_LEAD, CHATGPT_FORMAT, CHATGPT_SAFETY,
-  ...CHATGPT_STEPS, ...CHATGPT_PROMPTS, ...CHATGPT_FAQ.flatMap(({ q, a }) => [q, a])].join(" ");
+const copy = [CHATGPT_H1, CHATGPT_INTRO, CHATGPT_LEAD, CHATGPT_FORMAT, CHATGPT_SAFETY, CHATGPT_NAME_Q, CHATGPT_NAME_A,
+  ...CHATGPT_TIPS, ...CHATGPT_STEPS, ...CHATGPT_PROMPTS, ...CHATGPT_FAQ.flatMap(({ q, a }) => [q, a])].join(" ");
+const answer = (q: string) => CHATGPT_FAQ.find((item) => item.q === q)?.a ?? "";
 
 it("uses the published ChatGPT app URL and a gpt mobile acquisition link", () => {
   assert.equal(CHATGPT_APP_URL, "https://chatgpt.com/plugins/plugin_asdk_app_6b08ce109e988191bf31535a4617bc5c");
@@ -56,20 +64,20 @@ it("keeps ChatGPT copy within the feature and privacy claim boundaries", () => {
   assert.doesNotMatch(copy, /illustrat|read.along|highlight|COPPA|unlimited|\b\d+\s+(?:free\s+)?stories|\b(?:five|ten)\s+(?:free\s+)?stories/i);
   assert.doesNotMatch(copy, /Moshi|Oscar|Calm|Epic|Wonderbly|magical|revolutionary|effortless|in seconds/i);
   assert.equal(CHATGPT_MOBILE_CTA, "Want unlimited listening and more stories? Get the Mosaic app");
-  assert.match(CHATGPT_FAQ[0].a, /free monthly allowance/);
-  assert.match(CHATGPT_FAQ[1].a, /Only a first name or a character name/);
-  assert.match(CHATGPT_FAQ[2].a, /separate from your mobile app account/);
-  assert.match(CHATGPT_FAQ[3].a, /United States, Canada, the United Kingdom, Australia, New Zealand and India/);
+  assert.match(answer("Is Mosaic in ChatGPT free?"), /free monthly allowance/);
+  assert.match(answer("What information about my child does it ask for?"), /Only a first name or a character name/);
+  assert.match(answer("Is this the same account as the Mosaic mobile app?"), /separate from your mobile app account/);
+  assert.match(answer("Which countries is it available in?"), /United States, Canada, the United Kingdom, Australia, New Zealand and India/);
 });
 
 it("publishes the exact visible FAQ as FAQPage JSON-LD", () => {
   const faq = faqPageNode(CHATGPT_PATH, CHATGPT_FAQ);
   assert.equal(faq["@id"], `${SITE_URL}${CHATGPT_PATH}#faq`);
-  assert.equal(CHATGPT_FAQ.length, 5);
+  assert.equal(CHATGPT_FAQ.length, 9);
   assert.deepEqual(faq.mainEntity.map(({ name, acceptedAnswer }) => [name, acceptedAnswer.text]), CHATGPT_FAQ.map(({ q, a }) => [q, a]));
   assert.match(pageSource, /faqPageNode\(PATH, CHATGPT_FAQ\)/);
   assert.match(pageSource, /CHATGPT_FAQ\.map/);
-  assert.match(CHATGPT_FAQ[4].a, /support@mosaicai\.in/);
+  assert.match(answer("How do I delete my data?"), /support@mosaicai\.in/);
   assert.match(readFileSync(new URL("./support/page.tsx", import.meta.url), "utf8"), /support@mosaicai\.in/);
 });
 
@@ -106,4 +114,32 @@ it("includes ChatGPT facts in llms.txt and all visible FAQ, steps and prompts in
   for (const text of [CHATGPT_SAFETY, ...CHATGPT_STEPS, ...CHATGPT_PROMPTS, ...CHATGPT_FAQ.flatMap(({ q, a }) => [q, a])]) {
     assert.ok(full.includes(text), text);
   }
+});
+
+it("answers the search question first: ChatGPT bedtime story with a child's name, text and audio only, no OpenAI claims", () => {
+  assert.equal(CHATGPT_FAQ[0].q, CHATGPT_NAME_Q);
+  assert.equal(CHATGPT_FAQ[0].a, CHATGPT_NAME_A);
+  assert.match(CHATGPT_NAME_Q, /ChatGPT make a bedtime story with my child's name/);
+  assert.match(CHATGPT_NAME_A, /first name or a character name/);
+  assert.match(CHATGPT_NAME_A, /narration audio when available/);
+  assert.match(answer("Does a bedtime story in ChatGPT come with pictures?"), /^No\..*no pictures/);
+  assert.match(answer("Is Mosaic made by OpenAI?"), /^No\. ChatGPT is made by OpenAI\. Mosaic Bedtime Stories is a separate app made by Mosaic/);
+  assert.doesNotMatch(copy, /partner|endorse|official|certified|approved by/i);
+  assert.ok(pageSource.includes("CHATGPT_NAME_A") && pageSource.includes("CHATGPT_TIPS.map"));
+  assert.match(pageSource, new RegExp(`href=\\{NAME_PATH\\}`));
+  assert.equal(CHATGPT_NAME_PAGE_LINK.includes("child's name"), true);
+  assert.ok(NAME_PATH.startsWith("/"));
+});
+
+it("keeps mobile-app-only features inside the labelled comparison table", () => {
+  assert.deepEqual(CHATGPT_COMPARE_HEAD, ["", "Mosaic in ChatGPT", "Mosaic mobile app"]);
+  for (const [label, inChatGPT, inApp] of CHATGPT_COMPARE_ROWS) {
+    assert.ok(label && inChatGPT && inApp, label);
+    // The ChatGPT column never claims pictures, illustrations or read-along; the mobile column may name its storybook illustration.
+    assert.doesNotMatch(inChatGPT.replace("There are no pictures.", ""), /illustrat|picture|read.along|highlight/i, label);
+    assert.doesNotMatch(`${inChatGPT} ${inApp}`, /read.along|highlight|unlimited|every scene|each scene|\b\d+\s+(?:free\s+)?stories/i, label);
+  }
+  assert.match(CHATGPT_COMPARE_ROWS[0][1], /There are no pictures/);
+  assert.match(CHATGPT_COMPARE_ROWS[2][1], /separate from the mobile app/);
+  assert.match(pageSource, /CHATGPT_COMPARE_ROWS\.map/);
 });

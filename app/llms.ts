@@ -34,12 +34,26 @@ import {
   type RoundupApp,
 } from "./home/guides-content.ts";
 
-import { CHATGPT_APP_URL, CHATGPT_FAQ, CHATGPT_FORMAT, CHATGPT_INTRO, CHATGPT_LEAD, CHATGPT_PROMPTS, CHATGPT_SAFETY, CHATGPT_STEPS } from "./home/chatgpt-content.ts";
+import {
+  CHATGPT_APP_URL,
+  CHATGPT_COMPARE_HEAD,
+  CHATGPT_COMPARE_ROWS,
+  CHATGPT_FAQ,
+  CHATGPT_FORMAT,
+  CHATGPT_INTRO,
+  CHATGPT_LEAD,
+  CHATGPT_PROMPTS,
+  CHATGPT_SAFETY,
+  CHATGPT_STEPS,
+  CHATGPT_TIPS,
+} from "./home/chatgpt-content.ts";
+import { NAME_FAQ_ITEMS, NAME_LEAD, NAME_PATH, NAME_STEPS } from "./home/name-story-content.ts";
 
 type Link = { name: string; path: string; note: string };
 
 const PAGES: Link[] = [
-  { name: "Mosaic in ChatGPT", path: "/chatgpt", note: "Bedtime stories inside ChatGPT: samples, starter prompts, personalisation, availability and account help" },
+  { name: "Bedtime story in ChatGPT with Mosaic", path: "/chatgpt", note: "Bedtime stories inside ChatGPT: can ChatGPT make a story with your child's name, samples, starter prompts, ChatGPT app vs mobile app, availability and account help" },
+  { name: "Personalized bedtime story with your child's name", path: NAME_PATH, note: "How to make a bedtime story with your child's name in the Mosaic app or in ChatGPT: setup steps, which name to use, narration, story length, review and free stories to try" },
   { name: "Mosaic home", path: "/", note: "What the app does, pricing, books and FAQ" },
   { name: "Mosaic Books", path: "/books", note: "The two color-and-write paperbacks: format, scene lists, ISBNs, prices, FAQ and Amazon links" },
   {
@@ -145,9 +159,26 @@ export function llmsFullTxt(): string {
     "",
     ...CHATGPT_PROMPTS.map((prompt) => `- ${prompt}`),
     "",
+    "Tips:",
+    "",
+    ...CHATGPT_TIPS.map((tip) => `- ${tip}`),
+    "",
     CHATGPT_SAFETY,
     "",
+    "Mosaic in ChatGPT compared with the Mosaic mobile app:",
+    "",
+    ...CHATGPT_COMPARE_ROWS.map(([label, inChatGPT, inApp]) => `- ${label}. ${CHATGPT_COMPARE_HEAD[1]}: ${inChatGPT} ${CHATGPT_COMPARE_HEAD[2]}: ${inApp}`),
+    "",
     ...qaBlock(CHATGPT_FAQ),
+    `## Personalized bedtime story with your child's name (${SITE_URL}${NAME_PATH})`,
+    "",
+    NAME_LEAD,
+    "",
+    "Steps in the Mosaic app:",
+    "",
+    ...NAME_STEPS.map((s, i) => `${i + 1}. ${s.lead} ${s.detail}`),
+    "",
+    ...qaBlock(NAME_FAQ_ITEMS),
     "## FAQ",
     "",
     ...qaBlock(FAQ),

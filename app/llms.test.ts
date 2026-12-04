@@ -4,6 +4,7 @@ import { llmsTxt, llmsFullTxt } from "./llms.ts";
 import { BOOKS, BOOKS_FAQ, FAQ, IOS_URL, ANDROID_URL, PRICE_LINE } from "./home/content.ts";
 import { BEDTIME_FAQ_ITEMS, COLOR_WRITE_FAQ_ITEMS, MAHABHARATA_FAQ_ITEMS } from "./home/geo-content.ts";
 import { GENERATOR_FAQ_ITEMS, ROUNDUP_APPS, ROUNDUP_FAQ_ITEMS } from "./home/guides-content.ts";
+import { NAME_FAQ_ITEMS } from "./home/name-story-content.ts";
 
 describe("llms.txt", () => {
   const body = llmsTxt();
@@ -38,7 +39,7 @@ describe("llms.txt", () => {
   });
 
   it("links only to canonical marketing pages, never share or child-story URLs", () => {
-    for (const path of ["/", "/chatgpt", "/books", "/best-personalized-bedtime-story-app", "/best-bedtime-story-apps", "/ai-bedtime-story-generator", "/mahabharata-story-for-kids-book", "/color-and-write-books-ages-5-8"]) {
+    for (const path of ["/", "/chatgpt", "/personalized-bedtime-story-with-childs-name", "/books", "/best-personalized-bedtime-story-app", "/best-bedtime-story-apps", "/ai-bedtime-story-generator", "/mahabharata-story-for-kids-book", "/color-and-write-books-ages-5-8"]) {
       assert.ok(body.includes(`(https://mosaicai.in${path})`), path);
     }
     assert.ok(!body.includes("share.mosaicai.in"));
@@ -65,7 +66,7 @@ describe("llms-full.txt", () => {
   });
 
   it("adds the visible Q&A and sources from each GEO page and the books page", () => {
-    for (const { q, a } of [...BEDTIME_FAQ_ITEMS, ...ROUNDUP_FAQ_ITEMS, ...GENERATOR_FAQ_ITEMS, ...MAHABHARATA_FAQ_ITEMS, ...COLOR_WRITE_FAQ_ITEMS, ...BOOKS_FAQ]) {
+    for (const { q, a } of [...BEDTIME_FAQ_ITEMS, ...ROUNDUP_FAQ_ITEMS, ...GENERATOR_FAQ_ITEMS, ...MAHABHARATA_FAQ_ITEMS, ...COLOR_WRITE_FAQ_ITEMS, ...BOOKS_FAQ, ...NAME_FAQ_ITEMS]) {
       assert.ok(full.includes(`### ${q}`), q);
       assert.ok(full.includes(a), q);
     }

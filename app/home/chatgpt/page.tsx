@@ -5,6 +5,8 @@ import { PAGE_DATES, entityNodes, faqPageNode, innerPageNodes, marketingMetadata
 import { PAGE_META } from "../../page-meta";
 import {
   CHATGPT_APP_URL,
+  CHATGPT_COMPARE_HEAD,
+  CHATGPT_COMPARE_ROWS,
   CHATGPT_DEMO_URL,
   CHATGPT_FAQ,
   CHATGPT_FORMAT,
@@ -13,12 +15,17 @@ import {
   CHATGPT_LEAD,
   CHATGPT_MOBILE_CTA,
   CHATGPT_MOBILE_URL,
+  CHATGPT_NAME_A,
+  CHATGPT_NAME_PAGE_LINK,
+  CHATGPT_NAME_Q,
   CHATGPT_PATH as PATH,
   CHATGPT_PRIMARY_CTA,
   CHATGPT_PROMPTS,
   CHATGPT_SAFETY,
   CHATGPT_STEPS,
+  CHATGPT_TIPS,
 } from "../chatgpt-content";
+import { NAME_PATH } from "../name-story-content";
 import "./chatgpt.css";
 
 const DATE_MODIFIED = PAGE_DATES[PATH];
@@ -60,7 +67,13 @@ export default function ChatGPTPage() {
         </figure>
       </section>
 
-      <Block id="how-h2" title="How to use Mosaic in ChatGPT">
+      <Block id="name-h2" title={CHATGPT_NAME_Q}>
+        <p className="geo__answer">{CHATGPT_NAME_A}</p>
+        <ul>{CHATGPT_TIPS.map((tip) => <li key={tip}>{tip}</li>)}</ul>
+        <p><Link href={NAME_PATH}>{CHATGPT_NAME_PAGE_LINK}</Link></p>
+      </Block>
+
+      <Block id="how-h2" title="How to make a bedtime story in ChatGPT with Mosaic">
         <ol>{CHATGPT_STEPS.map((step) => <li key={step}>{step}</li>)}</ol>
       </Block>
 
@@ -69,6 +82,30 @@ export default function ChatGPTPage() {
         <ul className="chatgpt-prompts">
           {CHATGPT_PROMPTS.map((prompt) => <li key={prompt}><q>{prompt}</q></li>)}
         </ul>
+      </Block>
+
+      <Block id="compare-h2" title="Mosaic in ChatGPT or the Mosaic mobile app?">
+        <div className="geo__table chatgpt-compare" role="region" aria-label="Mosaic in ChatGPT compared with the Mosaic mobile app">
+          <table>
+            <caption>The two apps are separate and use separate accounts.</caption>
+            <thead>
+              <tr>
+                {CHATGPT_COMPARE_HEAD.map((cell, i) => (
+                  <th key={i} scope="col">{cell || <span className="visually-hidden">Feature</span>}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {CHATGPT_COMPARE_ROWS.map(([label, inChatGPT, inApp]) => (
+                <tr key={label}>
+                  <th scope="row">{label}</th>
+                  <td data-label={CHATGPT_COMPARE_HEAD[1]}>{inChatGPT}</td>
+                  <td data-label={CHATGPT_COMPARE_HEAD[2]}>{inApp}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Block>
 
       <Block id="parents-h2" title="A note for parents">

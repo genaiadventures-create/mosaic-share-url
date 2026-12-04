@@ -1,6 +1,6 @@
 .chatgpt-hero { display: grid; gap: 40px; align-items: center; }
 .chatgpt-hero > * { min-width: 0; }
-.chatgpt-hero .h1 { max-width: 14ch; }
+.chatgpt-hero .h1 { max-width: 18ch; }
 .chatgpt-hero__note { margin-top: 24px; max-width: 44ch; }
 .chatgpt-demo { margin: 0; }
 .chatgpt-demo video { display: block; width: 100%; height: auto; border: 1px solid var(--hair); border-radius: 12px; background: var(--surface); }
@@ -14,6 +14,17 @@
 .chatgpt-mobile { padding-bottom: 48px; }
 .geo a.chatgpt-mobile__cta { max-width: 100%; padding-block: 12px; text-decoration: none; line-height: 1.5; }
 .chatgpt-mobile .small { margin-top: 16px; }
+/* Phones: stack each row so both apps are visible without side-scrolling. */
+@media (max-width: 639px) {
+  .geo .chatgpt-compare table { min-width: 0; display: block; }
+  .chatgpt-compare caption { display: block; }
+  .chatgpt-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  .chatgpt-compare tbody, .chatgpt-compare tr, .chatgpt-compare th, .chatgpt-compare td { display: block; }
+  .geo .chatgpt-compare th, .geo .chatgpt-compare td { padding: 4px 0; border-top: 0; }
+  .geo .chatgpt-compare tbody th { padding-top: 16px; border-top: 1px solid var(--hair); font-size: 18px; }
+  .chatgpt-compare td::before { content: attr(data-label); display: block; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .chatgpt-compare td { padding-bottom: 8px; }
+}
 @media (min-width: 1024px) {
   .chatgpt-hero { grid-template-columns: 1fr 1fr; gap: 56px; }
 }

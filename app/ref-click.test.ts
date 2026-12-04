@@ -22,7 +22,7 @@ const query = (qs: string) => new URLSearchParams(qs);
 
 describe("normalizeRef (campaign allow-list)", () => {
   it("accepts the known channels", () => {
-    for (const ch of ["yt", "ig", "tt", "kdp", "dm", "fb", "rd", "gpt"]) assert.equal(normalizeRef(ch), ch);
+    for (const ch of ["yt", "ig", "tt", "kdp", "dm", "fb", "rd", "gpt", "web"]) assert.equal(normalizeRef(ch), ch);
   });
   it("accepts channel-campaign slugs and lowercases/trims", () => {
     assert.equal(normalizeRef("kdp-hanuman"), "kdp-hanuman");
@@ -30,6 +30,8 @@ describe("normalizeRef (campaign allow-list)", () => {
     assert.equal(normalizeRef("fb-reel-3"), "fb-reel-3");
     assert.equal(normalizeRef("gpt-app"), "gpt-app");
     assert.equal(normalizeRef(" GPT "), "gpt");
+    assert.equal(normalizeRef("web-name"), "web-name");
+    assert.equal(normalizeRef(" WEB-Name "), "web-name");
   });
   it("rejects unknown channels, personal referral codes and junk", () => {
     assert.equal(normalizeRef("instagram"), "");
@@ -38,6 +40,8 @@ describe("normalizeRef (campaign allow-list)", () => {
     assert.equal(normalizeRef("kdp_hanuman"), "");
     assert.equal(normalizeRef("gpt-"), "");
     assert.equal(normalizeRef("gpt4"), "");
+    assert.equal(normalizeRef("web-"), "");
+    assert.equal(normalizeRef("website"), "");
     assert.equal(normalizeRef("gpt_app"), "");
     assert.equal(normalizeRef("kdp-"), "");
     assert.equal(normalizeRef("kdp-a-b-c-d"), ""); // more than three slugs
