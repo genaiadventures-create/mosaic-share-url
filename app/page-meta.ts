@@ -7,7 +7,7 @@ export const PAGE_META = {
   "/": {
     title: "Mosaic: Personalized Bedtime Stories Starring Your Child",
     description:
-      "A bedtime story app that writes, illustrates and reads aloud a new story with your child as the hero. First 5 stories free, then $4.99 a month.",
+      "A bedtime story app that writes, illustrates and reads aloud a new story with your child as the hero. Free to try, then $4.99 a month.",
   },
   "/chatgpt": {
     title: "Bedtime Story in ChatGPT for Kids | Mosaic",
@@ -27,12 +27,12 @@ export const PAGE_META = {
   "/best-personalized-bedtime-story-app": {
     title: "Best Personalized Bedtime Story App for Kids | Mosaic",
     description:
-      "Mosaic writes, illustrates and narrates a new bedtime story starring your child. Free to try, then $4.99/month for 30 stories. iOS and Android.",
+      "Mosaic writes, illustrates and narrates a new bedtime story starring your child. Free to try, then $4.99/month. iOS and Android.",
   },
   "/best-bedtime-story-apps": {
     title: "Best Bedtime Story Apps for Kids in 2026 | Mosaic",
     description:
-      "Compare Moshi, Oscar Stories, Calm Kids, Epic, Wonderbly and Mosaic on personalization, narration, ages, price and platforms. Facts checked November 2026.",
+      "How the main bedtime story app types compare: personalized generators, audio libraries and printed books, with Mosaic's own row. Facts checked November 2026.",
   },
   "/ai-bedtime-story-generator": {
     title: "AI Bedtime Story Generator: Is It Safe for Kids? | Mosaic",

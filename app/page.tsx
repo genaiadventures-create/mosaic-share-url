@@ -386,10 +386,10 @@ export default async function HomePage({
             Free to start
           </div>
           <h3 className="text-2xl font-bold mb-2">
-            5 stories every month, free forever
+            5 story generations free to start
           </h3>
           <p className="text-gray-400 text-sm mb-4">
-            Upgrade to Premium for 30 generations/month at{" "}
+            Upgrade to Premium for 30 story generations a month at{" "}
             <span className="text-white font-semibold">$4.99/month</span>
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-xs text-gray-400">

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import allWords from "../../public/story-audio/kayden_ch1.words.json";
 import BooksHashRedirect from "./components/BooksHashRedirect";
 import HeroVideo from "./components/HeroVideo";
-import ReadAlong, { type Word } from "./components/ReadAlong";
 import RevealObserver from "./components/RevealObserver";
 import StoreBadges from "./components/StoreBadges";
 import { marketingMetadata } from "../marketing-seo";
@@ -19,9 +17,6 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// The first sentence of Kayden's chapter 1, exactly as narrated (ends at "star.").
-const HERO_SENTENCE: Word[] = (allWords as Word[]).slice(0, 25);
-
 const LILY = [
   {
     src: "/stories/lily_meadow.jpg",
@@ -32,8 +27,8 @@ const LILY = [
   },
   {
     src: "/stories/lily_wand.jpg",
-    w: 1248,
-    h: 832,
+    w: 1024,
+    h: 576,
     alt: "Illustration from Lily's story: the same girl raises a wand that throws off purple sparks, in a wooden room full of potion bottles and crystals.",
     line: "As she reached out to touch a wand, she heard a voice behind her.",
   },
@@ -101,7 +96,7 @@ export default function HomePage() {
             <h1 id="hero-title" className="h1">{H1}</h1>
             <p className="lead">
               Mosaic is an iPhone and Android app that writes, illustrates and reads aloud a new bedtime story
-              starring your child. Your first 5 stories are free; after that, Premium is $4.99 a month.
+              starring your child. Free to try. Premium is $4.99 a month.
             </p>
             <p className="body hero__how">
               Give it your child's name, their age and what they're into this week. You get a chapter book about
@@ -114,13 +109,8 @@ export default function HomePage() {
           <figure className="hero__figure">
             <HeroVideo alt="Illustration from Kayden's story: a boy in an astronaut suit grins on a snowy planet." />
             <figcaption className="small hero__credit">From Kayden's story, Landing on Ice.</figcaption>
-          </figure>
-
-          <div className="hero__listen">
-            <ReadAlong words={HERO_SENTENCE} label="the first line of Kayden's story" />
-            <p className="small hero__note">The first line of Kayden's story, in the voice the app reads it in.</p>
-          </div>
-        </section>
+            </figure>
+          </section>
 
         <section className="section wrap" aria-labelledby="real-title">
           <div className="measure" data-reveal>
@@ -140,8 +130,7 @@ export default function HomePage() {
             ))}
           </div>
           <p className="body measure spread__note">
-            Every story is written fresh. Each one has chapters and its own storybook illustration, and you can
-            listen or read along.
+            Every story is written fresh. Each one has chapters and its own storybook illustration, and you can listen.
           </p>
         </section>
 
@@ -184,7 +173,7 @@ export default function HomePage() {
                   <span className="step__n" aria-hidden="true">3</span>
                   <div>
                     <h3 className="h3">Read it together, or press play and turn the lights down.</h3>
-                    <p className="body">Pick a female or male narrator, then read along together or just listen.</p>
+                    <p className="body">Pick a female or male narrator, then read it first or just listen.</p>
                   </div>
                   <Image
                     src="/app/reader.jpg"
@@ -262,10 +251,6 @@ export default function HomePage() {
               written to be age-appropriate, with a calm ending.
             </p>
             <p className="body">
-              <strong>There are no ads.</strong> Mosaic doesn't show ads to you or your child, and we don't
-              share your information with advertisers or data brokers.
-            </p>
-            <p className="body">
               <strong>Yes, it uses AI.</strong> Mosaic uses AI to write, illustrate and narrate each story. What you
               type in (your child's name, age group and interests) is used to write it. Stories you create are private
               to your account by default. You can delete a story, or your account and its data, at any time. The details are in the <Link href="/privacy-policy" className="link">privacy policy</Link>.
@@ -320,7 +305,7 @@ export default function HomePage() {
           <div className="cta__inner" data-reveal>
             <h2 id="cta-title" className="h2">Make tonight's story.</h2>
             <StoreBadges className="cta__badges" />
-            <p className="small cta__small">Your first 5 stories are free.</p>
+            <p className="small cta__small">Free to try.</p>
           </div>
         </section>
       </main>

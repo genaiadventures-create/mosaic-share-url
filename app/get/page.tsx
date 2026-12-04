@@ -7,7 +7,7 @@ import { ANDROID_URL, IOS_URL } from "../referral.ts";
 export const metadata: Metadata = {
   title: "Get Mosaic: bedtime stories starring your child",
   description:
-    "Mosaic is an iPhone and Android app that writes, illustrates and reads aloud a new bedtime story starring your child. Your first 5 stories are free.",
+    "Mosaic is an iPhone and Android app that writes, illustrates and reads aloud a new bedtime story starring your child. Free to try.",
 };
 
 // Still a static page. The Suspense fallback below is the HTML every visitor receives, with the real

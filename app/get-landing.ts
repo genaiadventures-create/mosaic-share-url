@@ -43,7 +43,7 @@ export const HERO_COPY: Record<Variant, HeroCopy> = {
   // story starring your child") + "Your first 5 stories are free". Note = "Free to try. iPhone and Android."
   general: {
     h1: "Bedtime stories where your child is the hero.",
-    lead: "Mosaic writes, illustrates and reads aloud a new story starring your child. Your first 5 stories are free.",
+    lead: "Mosaic writes, illustrates and reads aloud a new story starring your child. Free to try.",
     note: "Free to try. iPhone and Android.",
   },
   // Book readers: the printed QR code says "Scan to hear YOUR adventure read aloud by Mosaic", but the app
@@ -51,7 +51,7 @@ export const HERO_COPY: Record<Variant, HeroCopy> = {
   // next step and says plainly that it makes a new story. See docs/qa/GET_LANDING_2026-11-25.md.
   kdp: {
     h1: "Thanks for reading. Now make a story starring your kid.",
-    lead: "Mosaic is the app that writes, illustrates and reads aloud a new story with your child as the hero. Your first 5 stories are free.",
+    lead: "Mosaic is the app that writes, illustrates and reads aloud a new story with your child as the hero. Free to try.",
     note: "Free to try. The app writes a new story for your child; it doesn't read back the one printed in your book.",
   },
   // Visitors from Mosaic in ChatGPT. This copy names the mobile app and makes no claim about what the ChatGPT
@@ -90,7 +90,7 @@ export const HERO_IMAGE = {
 export const BENEFITS = [
   { title: "Your child is the hero.", body: "Give it their name, age group and a few favourite things. Each story is written around them." },
   { title: "Every story gets a picture.", body: "Each story has chapters and its own storybook illustration." },
-  { title: "It reads aloud.", body: "Choose a female or male voice. Read along together, or turn the lights down and just listen." },
+  { title: "It reads aloud.", body: "Choose a female or male voice. Turn the lights down and just listen." },
 ];
 
 export const STORIES_TITLE = "A few pages from Mosaic stories";
@@ -124,7 +124,7 @@ export const HOW_TITLE = "How it works";
 export const STEPS = [
   { title: "Tell it about your kid.", body: "Their name, their age group and a few favourite things." },
   { title: "Pick a voice and a theme.", body: "A female or male voice. Fantasy, mystery, a fairytale, science fiction, or something funny." },
-  { title: "Read it together, or press play and turn the lights down.", body: "Pick a female or male narrator, then read along together or just listen." },
+  { title: "Read it together, or press play and turn the lights down.", body: "Pick a female or male narrator, then read it first or just listen." },
 ];
 export const HOW_IMAGE = {
   src: "/app/personalize.jpg",
@@ -136,8 +136,8 @@ export const HOW_IMAGE = {
 export const TRUST_TITLE = "Made for parents to use with their kids.";
 // Homepage "Is it safe for my kid?" + price section.
 export const TRUST_LINES = [
-  "There are no ads. You can read every story before your child hears it.",
-  "Your first 5 stories are free. After that, Premium is $4.99 a month, and you can cancel any time in the App Store or Google Play.",
+  "You can read every story before your child hears it.",
+  "Free to try. Premium is $4.99 a month, and you can cancel any time in the App Store or Google Play.",
 ];
 
 export const FINAL_CTA = "Make tonight's story.";

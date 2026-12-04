@@ -11,7 +11,7 @@ export { ANDROID_URL };
 export const H1 = "Bedtime stories where your child is the hero.";
 
 export const PRICE_LINE =
-  "Free to try: your first 5 stories are on us. Then Mosaic Premium is $4.99 a month and adds 30 stories each month.";
+  "Free to try. Mosaic Premium is $4.99 a month.";
 
 export type Book = {
   slug: string;
@@ -123,19 +123,19 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What ages is Mosaic for?",
-    a: "Ages 3 to 10 work best. In the app you pick an age group, from 0-3 up to 12+, and the story is written for that age.",
+    a: "Ages 3 to 8. In the app you pick an age group, from 0-3 up to 12+, and the story is written for that age.",
   },
   {
     q: "How much does Mosaic cost?",
-    a: "Your first 5 stories are free. After that, Mosaic Premium is $4.99 a month for 30 stories, and you can cancel any time in the App Store or Google Play. There is no annual plan and no free trial to remember to cancel.",
+    a: "Free to try. After that, Mosaic Premium is $4.99 a month, and you can cancel any time in the App Store or Google Play. There is no annual plan and no free trial to remember to cancel.",
   },
   {
     q: "Does Mosaic read the story out loud?",
-    a: "Yes. You choose a female or male narrator, so you can read along together or just listen with the lights down.",
+    a: "Yes. You choose a female or male narrator. Read it first or just listen with the lights down.",
   },
   {
     q: "Is Mosaic safe for kids? Does it use AI?",
-    a: "Mosaic uses AI to write, illustrate and narrate each story. Stories are written to be age-appropriate, with a calm ending, and the app shows no ads. It is made for parents to use with their kids, so a grown-up sets it up and can read every story first.",
+    a: "Mosaic uses AI to write, illustrate and narrate each story. Stories are written to be age-appropriate, with a calm ending, and it is made for parents to use with their kids, so a grown-up sets it up and can read every story first.",
   },
   {
     q: "Is there a Mosaic book I can hold?",

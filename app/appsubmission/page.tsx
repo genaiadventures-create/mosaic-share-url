@@ -67,8 +67,8 @@ const AppSubmission = () => {
 
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Pricing and Availability</h3>
           <ul className="list-disc pl-6 mb-4 text-black">
-            <li className="mb-1"><strong>Free Tier</strong>: 30 listening credits, 5 generation credits per month</li>
-            <li className="mb-1"><strong>Premium Monthly</strong>: $4.99/month - Unlimited listening, 30 generations</li>
+            <li className="mb-1"><strong>Free Tier</strong>: 30 listening credits, 5 generation credits to start</li>
+            <li className="mb-1"><strong>Premium Monthly</strong>: $4.99/month - 30 story generations a month</li>
             <li className="mb-1"><strong>Additional Credits</strong>: $2.99 for 10 extra generation credits</li>
             <li className="mb-1"><strong>Availability</strong>: Worldwide</li>
           </ul>
