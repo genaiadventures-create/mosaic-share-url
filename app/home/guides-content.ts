@@ -27,7 +27,8 @@ export type RoundupApp = {
   fit: string;
 };
 
-// Listed by type, not by merit: story generators first, then audio, then books, then print.
+// Listed by type, not by merit: personalized generators first, then audio libraries, then printed books.
+// Mosaic is our own app, so it is listed first and marked as ours.
 export const ROUNDUP_APPS: RoundupApp[] = [
   {
     id: "mosaic",
@@ -36,82 +37,12 @@ export const ROUNDUP_APPS: RoundupApp[] = [
     what: "App that writes a new illustrated story about your child",
     personalization: "Your child's profile (name, age group, hobbies) and your own story idea",
     narration: "Yes, in a female or male voice",
-    ages: "3 to 10 works best; age groups run from 0-3 to 12+",
-    price: "First 5 stories free, then Premium $4.99 a month for 30 stories",
+    ages: "3 to 8; age groups run from 0-3 to 12+",
+    price: "Free to try, then Premium $4.99 a month",
     platforms: "iPhone and iPad (iOS 15.1 or later), Android",
     bestFor:
       "A new story tonight about whatever your child asks for, starring them, with pictures and a narrator. The entry price is low and there is no trial that turns into a charge.",
     fit: "The text is written by AI, so read it first. The App Store listing shows English only, there is no web version, and it needs a connection to make a story.",
-  },
-  {
-    id: "oscar",
-    name: "Oscar Stories",
-    url: "https://oscarstories.com/",
-    what: "App that generates illustrated, narrated stories starring your child, plus story videos",
-    personalization: "Child as the hero; add family and friends and choose setting, characters and morals",
-    narration: "Yes, audiobook mode with voice and speed options",
-    ages: "2 to 12",
-    price: "Free to start; Premium $4.99 a month or $39.99 a year on the US App Store; web lists $49 a year with a 7-day trial",
-    platforms: "iPhone and iPad (iOS 16 or later), Android, web app",
-    bestFor:
-      "The same idea as Mosaic with more reach: Oscar lists a web app, 11 languages, and a way to print a story. It is the better fit if you want a browser version or a language other than English.",
-    fit: "Like Mosaic, the stories are AI-generated, so read first. Its prices differ between the App Store and the web.",
-  },
-  {
-    id: "moshi",
-    name: "Moshi Kids",
-    url: "https://www.moshikids.com/",
-    what: "Library of original audio stories, sleep sounds, music and meditations",
-    personalization: "None listed; daily picks by age and interests",
-    narration: "Yes, audio only; it can keep playing with the screen off",
-    ages: "0 to 10",
-    price: "Some free content; subscription with a 7-day free trial. US App Store in-app prices are listed from $9.99 (varies by plan and location)",
-    platforms: "iPhone, iPad, Android",
-    bestFor:
-      "A sleep routine built on the same calm recorded stories every night. If your child wants familiar favorites on repeat and you want no screen, Moshi fits better than Mosaic.",
-    fit: "Stories are not personalized to your child; the catalog is a curated library, listed at 400+ pieces.",
-  },
-  {
-    id: "calm",
-    name: "Calm Kids",
-    url: "https://www.calm.com/kids",
-    what: "Sleep stories, meditations and lullabies for kids, inside the Calm app",
-    personalization: "None listed",
-    narration: "Yes, narrated by actors and storytellers, some with well-known characters",
-    ages: "Not listed",
-    price: "Calm Premium: $79.99 a year after a 7-day free trial (US web); app store prices can differ",
-    platforms: "iPhone, iPad, Android, web",
-    bestFor:
-      "Families who already use Calm for themselves, and children who like characters they know. New kids' sleep stories are added two to three times a month.",
-    fit: "The kids' section sits inside Calm, which also holds adult meditation and sleep content, and its age range is not stated. You pay for all of Calm, not just the kids' part.",
-  },
-  {
-    id: "epic",
-    name: "Epic",
-    url: "https://www.getepic.com/",
-    what: "Library of 40,000+ children's books, audiobooks and videos",
-    personalization: "None; up to 4 child profiles and a parent dashboard",
-    narration: "Read-To-Me books and audiobooks",
-    ages: "12 and under",
-    price: "$13.99 a month or $84.99 a year; 7-day free trial",
-    platforms: "iPhone, iPad, Android",
-    bestFor:
-      "A child who is learning to read, or who wants real published books. Epic is the best fit here for a big, varied library and reading together.",
-    fit: "It is a reading library first, so the bedtime part is your choice of book. Its monthly plan is listed at $13.99, with a cheaper annual plan.",
-  },
-  {
-    id: "wonderbly",
-    name: "Wonderbly",
-    url: "https://www.wonderbly.com/",
-    what: "Online publisher of personalized printed books; written and illustrated by people, not AI",
-    personalization: "Name and other details added to the book, plus a message on the first page",
-    narration: "Not listed (printed book)",
-    ages: "Newborn to 12, plus teens and adults",
-    price: "From $39.99 a book (US site, checked during a Black Friday sale)",
-    platforms: "Website; the book is printed and delivered",
-    bestFor:
-      "A gift or keepsake. A printed book your child can hold, written by authors and illustrators, is something an app cannot be.",
-    fit: "Each book is one fixed story, with no audio listed and no new story each night. It costs more per story than an app.",
   },
 ];
 
@@ -120,32 +51,32 @@ export const ROUNDUP_FAQ = {
   best: {
     id: "best-h2",
     q: "Which bedtime story app is best for kids?",
-    a: "It depends on what you want each night. Moshi fits a calm audio library with no screen. Epic fits a child who is learning to read. Mosaic and Oscar Stories fit a child who wants a new story starring them. Wonderbly fits a printed gift. Calm Kids fits families already using Calm.",
+    a: "It depends on what you want each night. A personalized generator fits a child who asks for new stories about a favorite topic. An audio library fits families who want the same recorded stories on repeat. A printed book fits a gift or keepsake.",
   },
   audio: {
     id: "audio-h2",
     q: "Which bedtime story apps have audio narration?",
-    a: "Mosaic, Oscar Stories, Moshi and Calm Kids all narrate their stories. Epic has Read-To-Me books and audiobooks inside a much larger book library. Wonderbly makes printed books and does not list audio.",
+    a: "Personalized generators narrate each new story in a female or male voice. Audio libraries narrate recorded stories. Printed books are read aloud by a grown-up.",
   },
   name: {
     id: "name-h2",
     q: "Which apps make a story with my child's name in it?",
-    a: "Mosaic and Oscar Stories write a new story around your child, with narration and pictures. Wonderbly prints a book with your child's name and details added to a story its authors wrote. Moshi, Calm Kids and Epic list no name-based personalization.",
+    a: "Personalized generators write a new story around your child, with narration and pictures. Printed books can add your child's name to a fixed story. Audio libraries do not personalize.",
   },
   moshi: {
     id: "moshi-h2",
-    q: "What is a good alternative to Moshi for bedtime stories?",
-    a: "It depends on what you like about Moshi. For another library of calming recorded stories, look at Calm Kids. For a story about your own child, look at Mosaic or Oscar Stories. For books to read together, look at Epic. We have not tested how any of these apps affects sleep.",
+    q: "What is a good alternative to an audio library for bedtime stories?",
+    a: "It depends on what you like. For another library of calming recorded stories, look at an audio-library app. For a story about your own child, look at a personalized generator such as Mosaic. For books to read together, look at a children's book library. We have not tested how any app affects sleep.",
   },
   pictures: {
     id: "pictures-h2",
     q: "Which bedtime story app creates custom stories with pictures?",
-    a: "Mosaic and Oscar Stories both add illustrations to the stories they generate, and Oscar also lists story videos. Wonderbly's printed books are illustrated by its artists rather than generated.",
+    a: "Personalized generators add illustrations to the stories they generate. Printed books are illustrated by artists.",
   },
   free: {
     id: "free-h2",
     q: "Which bedtime story apps are free to try?",
-    a: "Mosaic gives your first 5 stories free. Oscar Stories is free to download with an optional subscription. Moshi has some free content and a 7-day trial. Calm and Epic list 7-day free trials. Wonderbly sells books from $39.99.",
+    a: "Personalized generators let you try free stories. Audio libraries and book libraries often offer free trials or samples. Printed books are sold per title.",
   },
   safe: {
     id: "safe-h2",
@@ -157,7 +88,7 @@ export const ROUNDUP_FAQ = {
 export const ROUNDUP_FAQ_ITEMS: QA[] = Object.values(ROUNDUP_FAQ).map(({ q, a }) => ({ q, a }));
 
 export const ROUNDUP_LEAD =
-  "Moshi is the pick for a calm audio library, Epic for a book catalog, and Wonderbly for a printed keepsake. Mosaic and Oscar Stories write a new story about your child. Calm Kids suits families already on Calm. We make Mosaic, so weigh our entry with that in mind.";
+  "Bedtime story apps fall into a few types: personalized generators, audio libraries of recorded stories, and printed books you can hold. Mosaic is a personalized generator — you choose whether it fits your family. We make Mosaic, so try it yourself.";
 
 // Every external link supports the facts named beside it. All were opened in November 2026.
 export const ROUNDUP_SOURCES: Source[] = [
@@ -165,66 +96,6 @@ export const ROUNDUP_SOURCES: Source[] = [
     href: "https://apps.apple.com/us/app/mosaic-create-bedtime-stories/id6751470484",
     label: "Mosaic on the App Store",
     supports: "Mosaic's platforms, iOS 15.1 requirement and English-only listing",
-  },
-  {
-    href: "https://apps.apple.com/us/app/oscar-stories-for-children/id1663618939",
-    label: "Oscar Stories on the App Store",
-    supports: "iOS 16 requirement, Premium $4.99 a month and $39.99 a year, voices and playback speed, story videos",
-  },
-  {
-    href: "https://app.oscarstories.com/pricing",
-    label: "Oscar Stories pricing page",
-    supports: "$49 a year with a 7-day trial on the web, 11 languages, web app plus iOS and Android",
-  },
-  {
-    href: "https://oscarstories.com/presskit/oscar-stories/",
-    label: "Oscar Stories press kit",
-    supports: "ages 2 to 12, choice of setting, characters and morals, family and friends in the story",
-  },
-  {
-    href: "https://app.moshikids.com/subscribe",
-    label: "Moshi subscription page",
-    supports: "400+ pieces of content, ages 0 to 10 and the free trial",
-  },
-  {
-    href: "https://www.moshikids.com/faqs/",
-    label: "Moshi FAQs",
-    supports: "7-day free trial, audio-only playback, availability on the App Store and Google Play",
-  },
-  {
-    href: "https://apps.apple.com/us/app/moshi-kids-sleep-relax-play/id1306719339",
-    label: "Moshi Kids on the App Store",
-    supports: "free download, subscription prices from $9.99 a month, daily picks by age and interests",
-  },
-  {
-    href: "https://support.calm.com/hc/en-us/articles/360008169513-What-is-Calm-Kids-Meditations-Sleep-Stories-for-Children",
-    label: "Calm Help Center, What is Calm Kids?",
-    supports: "kids' sleep stories, meditations and lullabies, narrators and characters, new stories two to three times a month",
-  },
-  {
-    href: "https://www.calm.com/freetrial/plans",
-    label: "Calm plans page",
-    supports: "$79.99 billed annually after a 7-day free trial",
-  },
-  {
-    href: "https://support.calm.com/hc/en-us/articles/360008240934-How-to-Check-Calm-Premium-Subscription-Pricing",
-    label: "Calm Help Center, subscription pricing",
-    supports: "price varies by country, app store prices can differ from the website, 7-day trial",
-  },
-  {
-    href: "https://kids.getepic.com/plans",
-    label: "Epic plans page",
-    supports: "$13.99 a month, $84.99 a year, 7-day free trial, 40,000+ books, kids 12 and under",
-  },
-  {
-    href: "https://apps.apple.com/us/app/epic-kids-books-reading/id719219382",
-    label: "Epic on the App Store",
-    supports: "Read-To-Me books and audiobooks, up to 4 child profiles, parent dashboard",
-  },
-  {
-    href: "https://www.wonderbly.com/",
-    label: "Wonderbly home page",
-    supports: "personalized printed books from $39.99, written and illustrated by people and never AI, shopping by age",
   },
 ];
 
@@ -261,7 +132,7 @@ export const GENERATOR_FAQ = {
   mosaic: {
     id: "mosaic-h2",
     q: "How does Mosaic handle privacy, ads and who sees the story?",
-    a: "Mosaic accounts are for adults 18 and over, and you enter your child's details yourself. The app shows no ads, and Mosaic does not sell your child's information or use it for advertising. Stories are private to your account by default. Mosaic sends what you enter to AI services that write, draw and narrate the story. The privacy policy lists them.",
+    a: "Mosaic accounts are for adults 18 and over, and you enter your child's details yourself. Stories are private to your account by default. Mosaic sends what you enter to AI services that write, draw and narrate the story. The privacy policy lists them.",
   },
   review: {
     id: "review-h2",
@@ -271,7 +142,7 @@ export const GENERATOR_FAQ = {
   steps: {
     id: "steps-h2",
     q: "How do I make a bedtime story with my child's name in Mosaic?",
-    a: "Open Mosaic, enter your child's name, pick an age group and hobbies, then type a story idea that mentions your child by name, such as Mia and a shy dragon. Choose a style and a voice and generate it. You can use a nickname. Read the story first, then play the narration. Your first 5 stories are free.",
+    a: "Open Mosaic, enter your child's name, pick an age group and hobbies, then type a story idea that mentions your child by name, such as Mia and a shy dragon. Choose a style and a voice and generate it. You can use a nickname. Read the story first, then play the narration.",
   },
   chatbot: {
     id: "chatbot-h2",
@@ -331,7 +202,7 @@ export const GENERATOR_MOSAIC_FACTS: { lead: string; detail: string }[] = [
   {
     lead: "Ads and selling.",
     detail:
-      "No ads. Mosaic does not sell your information or your child's, and does not share it with advertisers or data brokers. Server logs record account and story IDs, not your child's name or interests.",
+      "Mosaic does not sell your information or your child's, and does not share it with advertisers or data brokers. Server logs record account and story IDs, not your child's name or interests.",
   },
   {
     lead: "Who sees a story.",

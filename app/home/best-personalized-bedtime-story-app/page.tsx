@@ -63,14 +63,14 @@ export default function BestPersonalizedBedtimeStoryAppPage() {
                 <td>The text is written by AI, so read it first. Needs a connection to make a story.</td>
               </tr>
               <tr>
-                <th scope="row">Pre-written audio library (for example Moshi)</th>
+                <th scope="row">Pre-written audio library</th>
                 <td>A fixed catalogue of recorded stories, sleep sounds and meditations.</td>
                 <td>Your child wants the same familiar stories on repeat.</td>
                 <td>Nothing is about your child, and the catalogue is finite.</td>
               </tr>
               <tr>
-                <th scope="row">Read-along book app (for example Epic)</th>
-                <td>A large library of published books, many with read-to-me audio.</td>
+                <th scope="row">Printed book library</th>
+                <td>A large library of published books, many with read-aloud audio.</td>
                 <td>Your child is learning to read and wants real books.</td>
                 <td>More of a reading activity than a wind-down one.</td>
               </tr>
@@ -78,9 +78,8 @@ export default function BestPersonalizedBedtimeStoryAppPage() {
           </table>
         </div>
         <p>
-          Named examples come from their own sites, checked in November 2026. Moshi lists over 400 original audio stories,
-          sleep sounds, music and meditations for ages 0 to 10 and up, with a 7-day free trial. Epic lists 40,000+ books
-          for children 12 and under, including Read-To-Me books, at $13.99 a month. We have not rated either app.
+          The types above describe categories, not specific apps. Mosaic is a personalized generator; we have not rated
+          any other app.
         </p>
       </QA>
 
@@ -169,7 +168,7 @@ export default function BestPersonalizedBedtimeStoryAppPage() {
           <li>You want stories written and edited by a human author. Pick a book or an audio library.</li>
           <li>Bedtime is strictly screen-free for your family and you will not use the audio-only option.</li>
           <li>You need a language other than English. The App Store listing shows English only.</li>
-          <li>You want unlimited stories for free. The free tier is the first 5 stories.</li>
+          <li>You want stories for free forever. Mosaic is free to try, then Premium is $4.99 a month.</li>
         </ul>
       </Block>
 
@@ -189,8 +188,7 @@ export default function BestPersonalizedBedtimeStoryAppPage() {
       <QA {...FAQ.cost}>
         <p>
           Cancel Premium any time in the App Store or Google Play. There is no annual plan and no free trial to remember
-          to cancel. The US App Store also lists an Extra Credits purchase at $2.99. Epic&apos;s $13.99 a month buys a
-          different kind of product, so it is context, not a like-for-like price.
+          to cancel. The US App Store also lists an Extra Credits purchase at $2.99.
         </p>
       </QA>
 

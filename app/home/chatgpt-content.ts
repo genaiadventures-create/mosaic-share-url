@@ -9,7 +9,7 @@ export const CHATGPT_LEAD = "Mosaic Bedtime Stories is now an app inside ChatGPT
 export const CHATGPT_INTRO = "Try a sample bedtime story, ask for a surprise, or make a gentle story starring your child.";
 export const CHATGPT_FORMAT = "Stories come as text, with narration audio when available. There are no pictures in the ChatGPT app.";
 export const CHATGPT_PRIMARY_CTA = "Open in ChatGPT";
-export const CHATGPT_MOBILE_CTA = "Want unlimited listening and more stories? Get the Mosaic app";
+export const CHATGPT_MOBILE_CTA = "Want more bedtime stories? Get the Mosaic app";
 export const CHATGPT_HOME_COPY = "Try a sample bedtime story or make one starring your child with Mosaic Bedtime Stories inside ChatGPT.";
 export const CHATGPT_HOME_LINK = "Meet Mosaic in ChatGPT";
 

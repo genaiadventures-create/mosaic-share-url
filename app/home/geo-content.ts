@@ -31,12 +31,12 @@ export const BEDTIME_FAQ = {
   safe: {
     id: "safe-h2",
     q: "Are AI-generated stories safe for kids?",
-    a: "Mosaic asks the AI for age-appropriate language and an uplifting ending, but that is an instruction, not a guarantee. A grown-up sets up the app and can read every story before the child hears it. The app shows no ads.",
+    a: "Mosaic asks the AI for age-appropriate language and an uplifting ending, but that is an instruction, not a guarantee. A grown-up sets up the app and can read every story before the child hears it.",
   },
   cost: {
     id: "cost-h2",
     q: "What does Mosaic cost compared with other story apps?",
-    a: PRICE_LINE,
+    a: "Mosaic is free to try. After that, Mosaic Premium is $4.99 a month, and you can cancel any time in the App Store or Google Play.",
   },
   devices: {
     id: "devices-h2",
@@ -77,16 +77,6 @@ export const BEDTIME_SOURCES: Source[] = [
     href: "https://apps.apple.com/us/app/mosaic-create-bedtime-stories/id6751470484",
     label: "Mosaic on the App Store",
     supports: "iOS 15.1 requirement, English language, background audio release note, Extra Credits price (checked Nov 2026)",
-  },
-  {
-    href: "https://app.moshikids.com/subscribe",
-    label: "Moshi subscription page",
-    supports: "Moshi's audio library size, age range and free trial (checked Nov 2026)",
-  },
-  {
-    href: "https://kids.getepic.com/plans",
-    label: "Epic plans page",
-    supports: "Epic's book count, age range and monthly price (checked Nov 2026)",
   },
 ];
 

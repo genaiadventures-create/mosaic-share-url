@@ -69,7 +69,7 @@ const AppStore = () => {
 
             <h5 className="font-semibold text-gray-800 mb-2">Interactive Features</h5>
             <ul className="list-disc pl-6 mb-4 text-black">
-              <li className="mb-1">Create and save unlimited personal stories</li>
+              <li className="mb-1">Create and save personal stories</li>
               <li className="mb-1">Share stories with family and friends</li>
               <li className="mb-1">Rate and review your favorite stories</li>
               <li className="mb-1">Access a library of community-created stories</li>
@@ -77,8 +77,8 @@ const AppStore = () => {
 
             <h5 className="font-semibold text-gray-800 mb-2">Family-Friendly Design</h5>
             <ul className="list-disc pl-6 mb-4 text-black">
-              <li className="mb-1">Safe, age-appropriate content for children 4+</li>
-              <li className="mb-1">No ads or inappropriate content</li>
+              <li className="mb-1">Stories are written to be age-appropriate, with a calm ending</li>
+              <li className="mb-1">No ads</li>
               <li className="mb-1">Parental controls and privacy protection</li>
               <li className="mb-1">Designed for parents; children use Mosaic with a parent</li>
             </ul>
@@ -102,8 +102,8 @@ const AppStore = () => {
 
             <h5 className="font-semibold text-gray-800 mb-2">Subscription Options:</h5>
             <ul className="list-disc pl-6 mb-4 text-black">
-              <li className="mb-1"><strong>Free Tier</strong>: 30 listening credits + 5 generation credits per month</li>
-              <li className="mb-1"><strong>Premium Monthly</strong>: $4.99/month - Unlimited listening + 30 generations</li>
+              <li className="mb-1"><strong>Free Tier</strong>: 30 listening credits + 5 generation credits to start</li>
+              <li className="mb-1"><strong>Premium Monthly</strong>: $4.99/month - 30 story generations a month</li>
               <li className="mb-1"><strong>Additional Credits</strong>: $2.99 for 10 extra generation credits</li>
             </ul>
 
@@ -172,7 +172,7 @@ const AppStore = () => {
             <p className="font-semibold text-blue-800 mb-2">Price: $4.99/month</p>
             <p className="text-blue-700 mb-2">Features:</p>
             <ul className="list-disc pl-6 text-blue-700">
-              <li className="mb-1">Unlimited story listening</li>
+              <li className="mb-1">Story listening</li>
               <li className="mb-1">30 story generations per month</li>
               <li className="mb-1">Advanced story customization</li>
               <li className="mb-1">Premium audio features</li>

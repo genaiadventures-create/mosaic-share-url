@@ -61,9 +61,8 @@ export default function BestBedtimeStoryAppsPage() {
           </h1>
           <p className="lead">{ROUNDUP_LEAD}</p>
           <p>
-            Every fact about another company below comes from its own site or store listing, checked in November 2026,
-            and the sources are listed at the bottom. This is not a ranking. We say where each app fits and where it
-            does not, including where an app is a better fit than ours.
+            This is Mosaic&apos;s own page, checked against our site and the App Store in November 2026. It is not a
+            ranking; it shows what Mosaic offers and where it fits, and where it does not.
           </p>
         </div>
       </section>
@@ -110,8 +109,7 @@ export default function BestBedtimeStoryAppsPage() {
           </table>
         </div>
         <p className="small geo__note">
-          Mosaic&apos;s row is from our own site and the App Store. Prices are in US dollars and change, so check the store before you subscribe. Moshi and
-          Calm say theirs vary by country.
+          Mosaic&apos;s row is from our own site and the App Store. Prices are in US dollars and change, so check the store before you subscribe. Prices vary by country.
         </p>
       </Block>
 
@@ -166,8 +164,7 @@ export default function BestBedtimeStoryAppsPage() {
         </ul>
         <p>
           Mosaic is our own app, so we held it to the same rule: every claim traces to our store listing, our privacy
-          policy or our app. Links to other companies go to their own pages and none are affiliate links. We left out
-          any app whose official page we could not open.
+          policy or our app. No affiliate links are used.
         </p>
       </Block>
 

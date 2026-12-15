@@ -146,7 +146,7 @@ describe("copy", () => {
     }
   });
   it("states the free allowance and price exactly as the marketing site does", () => {
-    assert.ok(HERO_COPY.general.lead.includes("Your first 5 stories are free."));
+    assert.ok(HERO_COPY.general.lead.includes("Free to try."));
     assert.ok(TRUST_LINES.some((l) => l.includes("$4.99 a month") && l.includes("cancel any time in the App Store or Google Play")));
   });
   it("every story page has alt text and a quoted line", () => {

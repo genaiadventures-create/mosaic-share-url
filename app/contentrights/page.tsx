@@ -71,7 +71,7 @@ const ContentRights = () => {
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">User Rights</h3>
           <p className="mb-2 text-black"><strong>Personal Use License</strong>:</p>
           <ul className="list-disc pl-6 mb-4 text-black">
-            <li className="mb-1">Create unlimited personalized stories for personal use</li>
+            <li className="mb-1">Create personalized stories for personal use</li>
             <li className="mb-1">Share stories with family and friends</li>
             <li className="mb-1">Access and modify personal story collections</li>
             <li className="mb-1">Use premium features with valid subscription</li>

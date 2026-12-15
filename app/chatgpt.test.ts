@@ -63,7 +63,7 @@ it("keeps ChatGPT copy within the feature and privacy claim boundaries", () => {
   assert.match(CHATGPT_SAFETY, /written by AI and screened by automatic filters, not reviewed by people/);
   assert.doesNotMatch(copy, /illustrat|read.along|highlight|COPPA|unlimited|\b\d+\s+(?:free\s+)?stories|\b(?:five|ten)\s+(?:free\s+)?stories/i);
   assert.doesNotMatch(copy, /Moshi|Oscar|Calm|Epic|Wonderbly|magical|revolutionary|effortless|in seconds/i);
-  assert.equal(CHATGPT_MOBILE_CTA, "Want unlimited listening and more stories? Get the Mosaic app");
+  assert.equal(CHATGPT_MOBILE_CTA, "Want more bedtime stories? Get the Mosaic app");
   assert.match(answer("Is Mosaic in ChatGPT free?"), /free monthly allowance/);
   assert.match(answer("What information about my child does it ask for?"), /Only a first name or a character name/);
   assert.match(answer("Is this the same account as the Mosaic mobile app?"), /separate from your mobile app account/);
