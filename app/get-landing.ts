@@ -40,7 +40,7 @@ export type HeroCopy = { h1: string; lead: string; note: string };
 
 export const HERO_COPY: Record<Variant, HeroCopy> = {
   // H1 = marketing homepage H1. Lead = homepage lead ("writes, illustrates and reads aloud a new bedtime
-  // story starring your child") + "Your first 5 stories are free". Note = "Free to try. iPhone and Android."
+  // story starring your child") + "Free to try". Note = "Free to try. iPhone and Android."
   general: {
     h1: "Bedtime stories where your child is the hero.",
     lead: "Mosaic writes, illustrates and reads aloud a new story starring your child. Free to try.",

@@ -190,7 +190,7 @@ const AgeRating = () => {
           
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">AI Content Filtering</h3>
           <ul className="list-disc pl-6 mb-4 text-black">
-            <li className="mb-1">All AI-generated content is filtered for age-appropriateness</li>
+            <li className="mb-1">Stories are generated with instructions for age-appropriate language and a calm ending (an instruction, not a guarantee)</li>
             <li className="mb-1">Automated screening for inappropriate language or themes</li>
             <li className="mb-1">Regular updates to content filtering algorithms</li>
             <li className="mb-1">Human review of flagged content</li>
@@ -252,7 +252,7 @@ const AgeRating = () => {
             <li className="mb-1">All content appropriate for ages 4+</li>
             <li className="mb-1">Educational value for all age groups</li>
             <li className="mb-1">Family-friendly entertainment</li>
-            <li className="mb-1">Safe for unsupervised use by children</li>
+            <li className="mb-1">Designed for children to use with a parent</li>
           </ul>
 
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Developmental Benefits</h3>

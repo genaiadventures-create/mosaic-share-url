@@ -212,15 +212,15 @@ export function jsonLd() {
         offers: [
           {
             "@type": "Offer",
-            name: "Free: first 5 stories",
-            description: "New accounts get their first 5 stories free. One time, does not renew.",
+            name: "Free to try",
+            description: "New accounts get a one-time free allowance of stories. It does not renew.",
             price: "0",
             priceCurrency: "USD",
           },
           {
             "@type": "Offer",
             name: "Mosaic Premium",
-            description: "30 stories each month. Cancel any time in the App Store or Google Play.",
+            description: "A monthly allowance of stories. Cancel any time in the App Store or Google Play.",
             price: "4.99",
             priceCurrency: "USD",
             priceSpecification: {

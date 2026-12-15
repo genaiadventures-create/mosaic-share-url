@@ -399,7 +399,7 @@ export default async function HomePage({
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B793FF] inline-block" />
-              Safe for children 4+
+              Made to use with your child
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B793FF] inline-block" />

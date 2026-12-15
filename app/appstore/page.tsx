@@ -77,8 +77,8 @@ const AppStore = () => {
 
             <h5 className="font-semibold text-gray-800 mb-2">Family-Friendly Design</h5>
             <ul className="list-disc pl-6 mb-4 text-black">
-              <li className="mb-1">Safe, age-appropriate content for children 4+</li>
-              <li className="mb-1">No ads or inappropriate content</li>
+              <li className="mb-1">Stories are written to be age-appropriate, with a calm ending</li>
+              <li className="mb-1">No ads</li>
               <li className="mb-1">Parental controls and privacy protection</li>
               <li className="mb-1">Designed for parents; children use Mosaic with a parent</li>
             </ul>
