@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
           <a href="https://mosaicai.in/best-personalized-bedtime-story-app" className="underline">How Mosaic works</a>
         </nav>
         <h1 className="text-3xl font-bold text-gray-900 mb-6">Privacy Policy for Mosaic AI Story Maker</h1>
-        <p className="text-sm text-gray-600 mb-8">Last updated: December 1, 2026</p>
+        <p className="text-sm text-gray-600 mb-8">Last updated: December 20, 2026</p>
         
         <div className="prose prose-lg max-w-none">
           <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4 border-b border-gray-200 pb-2">Introduction</h2>
@@ -156,6 +156,11 @@ const PrivacyPolicy = () => {
             <li className="mb-1">Stories you create are private to your account by default</li>
             <li className="mb-1">You can review, change, or delete your child&apos;s information at any time</li>
           </ul>
+
+          <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Age range from your device&apos;s app store</h3>
+          <p className="mb-4 text-black leading-relaxed">
+            When you first open Mosaic, when you sign in or create an account, after a significant update, and otherwise at most once every 12 months, Mosaic asks your device&apos;s operating system or app store (Apple&apos;s Declared Age Range on iPhone and iPad, or Google Play Age Signals on Android) for the age range of the device&apos;s main user, where the law requires app stores to provide it. You or your device&apos;s settings decide whether a range is shared. Mosaic uses this information only to apply its rule that accounts are for parents and guardians 18 and older, and to comply with the law. If the age range shows that the device&apos;s main user is under 18, Mosaic does not allow sign-up, sign-in, purchases or story creation on that device, turns off app analytics on that device, and signs out of any account on that device without deleting the account. The age range is processed only on your device. Mosaic keeps only a short on-device note of the result (adult, under 18, or no age range available) and the date it should ask again, and deletes the age range itself. We never send the age range or that note to our servers, to analytics or advertising providers, or to any other third party, and we do not use it for advertising, marketing, personalization or analytics.
+          </p>
 
           <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Special Protections</h3>
           <ul className="list-disc pl-6 mb-4 text-black">
